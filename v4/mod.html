@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мод — gta6mods</title>
+<script>(function(){var d=document.documentElement,t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=7&&h<19?'day':'night'}d.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="mods.js"></script>
+<script src="vt.js" data-page="mod"></script>
+<!-- перелёт обложки ждёт, пока разобрана шапка мода: кадр и текст попадают в снимок вместе -->
+<link rel="expect" href="#m-body" blocking="render">
+</head>
+<body data-page="mod">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<div id="dusk" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
+  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
+  <a class="pill sm" href="https://t.me/" rel="noopener">Канал</a>
+</header>
+
+<main>
+  <section class="m-hero" aria-labelledby="m-t">
+    <div class="hero-pic">
+      <img class="is-day" src="../img/city-day.jpg" alt="" width="1280" height="720" fetchpriority="high">
+      <img class="is-night" src="../img/boat-squalo.jpg" alt="" width="1280" height="720">
+    </div>
+    <script>/* кадр ставим сразу при разборе, а не в конце страницы: иначе перелёт снимает пустую шапку */
+    (function(){var q=new URLSearchParams(location.search).get('m'),m=MODS[q]||MODS['leonida-clear-air'],p=document.currentScript.previousElementSibling,d=p.querySelector('.is-day'),n=p.querySelector('.is-night');d.src='../img/'+m.img+'.jpg';if(m.night)n.src='../img/'+m.night+'.jpg';else{n.remove();d.classList.remove('is-day');p.classList.add('dim')}})();</script>
+    <div class="m-copy">
+      <div>
+        <p class="rubric"><a href="index.html?cat=graphics#catalog" data-f="cat">Графика и ReShade</a></p>
+        <h1 class="m-title" id="m-t" data-f="title">Leonida Clear Air</h1>
+        <p class="m-lede">Убирает дымку над Вайс-Сити и&nbsp;Кис, возвращает нейтральный цвет неба и&nbsp;воды.</p>
+      </div>
+      <div class="m-act" id="download">
+        <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
+        <button class="btn-like" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr">Нравится, сейчас</span><span class="num" data-f="likes">1 204</span></button>
+      </div>
+    </div>
+    <script>/* текст шапки тоже сразу, чтобы в перелёте не сменился на глазах */
+    (function(){var m=MODS[new URLSearchParams(location.search).get('m')]||MODS['leonida-clear-air'],f=function(k,v){document.querySelectorAll('.m-copy [data-f="'+k+'"]').forEach(function(e){e.textContent=v})};f('title',m.t);f('cat',m.c);f('size',m.size);f('likes',m.l.toLocaleString('ru-RU'));var l=document.querySelector('.m-lede');if(m.lede)l.textContent=m.lede;else if(m.img!=='city-day')l.remove()})();</script>
+  </section>
+
+  <div class="m-body" id="m-body">
+    <div class="m-text">
+      <h2 class="display">Что меняет</h2>
+      <p>Дальние районы видно до&nbsp;горизонта, тени в&nbsp;полдень не&nbsp;проваливаются в&nbsp;чёрный.</p>
+      <p>Работает с&nbsp;любым временем суток и&nbsp;погодой. На&nbsp;FPS почти не&nbsp;влияет: на&nbsp;RTX 3060 в&nbsp;1440p минус 2-3 кадра. Совместим с&nbsp;модами транспорта и&nbsp;одежды, с&nbsp;другими пресетами ReShade не&nbsp;ставить.</p>
+
+      <section class="m-gal" aria-labelledby="gal-t">
+        <h2 class="display" id="gal-t">Скриншоты</h2>
+        <!-- первый скриншот уже стоит кадром наверху, галерея начинается со второго -->
+        <img class="gal-main" src="../img/keys.jpg" alt="Скриншот мода" width="1280" height="720">
+        <div class="thumbs">
+          <button type="button" aria-current="true" aria-label="Скриншот 2"><img src="../img/keys.jpg" alt=""></button>
+          <button type="button" aria-label="Скриншот 3"><img src="../img/vc-day-2.jpg" alt=""></button>
+          <button type="button" aria-label="Скриншот 4"><img src="../img/boat-squalo.jpg" alt=""></button>
+          <button type="button" aria-label="Скриншот 5"><img src="../img/vc-night-2.jpg" alt=""></button>
+        </div>
+      </section>
+
+      <section class="how" aria-labelledby="how-t">
+        <h2 class="display" id="how-t">Как поставить</h2>
+        <ol class="steps">
+          <li><span>Скачайте архив и&nbsp;распакуйте его в&nbsp;любую папку.</span></li>
+          <li><span>Установите ReShade 6.3 или новее, при установке выберите файл игры <code>GTA6.exe</code>.</span></li>
+          <li><span>Скопируйте <code>LeonidaClearAir.ini</code> в&nbsp;папку игры, рядом с&nbsp;<code>GTA6.exe</code>.</span></li>
+          <li><span>Запустите игру, нажмите Home и&nbsp;выберите пресет Leonida Clear Air.</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="pass" aria-label="Паспорт мода">
+      <dl>
+        <div><dt>Автор</dt><dd data-f="author">kostya_vc</dd></div>
+        <div><dt>Версия мода</dt><dd class="num" data-f="ver">1.4</dd></div>
+        <div><dt>Версия игры</dt><dd class="num">1.0.2 и новее</dd></div>
+        <div><dt>Обновлён</dt><dd class="num">4 декабря 2026</dd></div>
+        <div><dt>Скачиваний</dt><dd class="num" data-f="dl">12 480</dd></div>
+        <div><dt>VirusTotal</dt><dd class="num"><a href="#">0 из 72, отчёт</a></dd></div>
+      </dl>
+      <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
+      <p class="pass-note">Файл с сайта автора, без установщиков и рекламы</p>
+      <a class="report" href="#">Пожаловаться на мод</a>
+    </aside>
+  </div>
+
+  <!-- до и после: тот же приём, что пьедестал на главной — кадр вылезает за верх полосы цвета этого мода.
+       Цвет полосы считает скрипт по кадру мода (на сайте — сервер вместе с обложкой) -->
+  <section class="m-ba" id="ba" aria-labelledby="ba-t">
+    <h2 class="display m-ba-head" id="ba-t">До и после</h2>
+    <div class="ba-band"><div class="ba-in">
+    <div class="ba-box">
+      <img class="after" src="../img/city-day.jpg" alt="С модом">
+      <img class="before" src="../img/city-day.jpg" alt="Без мода">
+      <span class="ba-line"></span>
+      <span class="ba-knob"><svg class="ico" aria-hidden="true"><use href="#i-lr"/></svg></span>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнить без мода и с модом">
+    </div>
+    <div class="ba-cap"><span><b>Без мода</b>, слева</span><span>справа, <b>с модом</b></span></div>
+    </div></div>
+  </section>
+
+  <section class="m-sec" aria-labelledby="sim-t">
+    <div class="sec-head">
+      <h2 class="display" id="sim-t">Похожие моды</h2>
+      <a href="index.html?cat=graphics#catalog" data-f-cat-link>Вся категория</a>
+    </div>
+    <div class="grid sim" data-similar></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="mark" href="index.html">gta<b>6</b>mods</a>
+      <p>Фанатский сайт модов GTA VI. Не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск.</p>
+    </div>
+    <ul>
+      <li><a href="#">Предложить мод</a></li>
+      <li><a href="#">Как поставить моды</a></li>
+      <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">Пользовательское соглашение</a></li>
+      <li><a href="#">Пожаловаться, DMCA</a></li>
+      <li><a href="#">English version</a></li>
+    </ul>
+  </div>
+  <div class="foot-low"><span>© 2026 gta6mods</span><span>Файлы проверяет VirusTotal</span></div>
+</footer>
+<script src="lenis.min.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

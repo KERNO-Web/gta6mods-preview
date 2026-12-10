@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gta6mods — моды для GTA VI</title>
+<script>(function(){var d=document.documentElement,t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=7&&h<19?'day':'night'}d.dataset.theme=t;d.classList.add('wait');setTimeout(function(){d.classList.remove('wait')},2500)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="mods.js"></script>
+<script src="vt.js" data-page="index"></script>
+</head>
+<body data-page="index">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<div id="dusk" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
+  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
+  <a class="pill sm" href="https://t.me/" rel="noopener">Канал</a>
+</header>
+
+<main>
+  <!-- 1. Первый экран (вариант A «Экран»): что за сайт → большой кадр мода недели в полях страницы →
+       внизу кадра три мода недели вкладками одной ширины. Выбранная с розовой линией, кадр — её; кадр ведёт на выбранный мод. -->
+  <section class="ha" aria-labelledby="ha-h">
+    <div class="ha-intro">
+      <h1 class="ha-h1">Моды для GTA&nbsp;VI</h1>
+      <p class="ha-sub">Без регистрации. <span class="num">2&#8239;140</span> файлов, каждый проверен VirusTotal</p>
+    </div>
+    <div class="ha-screen">
+      <a class="ha-frame" href="mod.html?m=leonida-clear-air" data-mod="leonida-clear-air" tabindex="-1" aria-hidden="true">
+        <img class="is-on is-day" data-i="0" src="../img/city-day.jpg" alt="" width="1280" height="720" fetchpriority="high">
+        <img class="is-on is-night" data-i="0" src="../img/boat-squalo.jpg" alt="" width="1280" height="720">
+        <img data-i="1" src="../img/keys-2.jpg" alt="" width="1280" height="720">
+        <img data-i="2" src="../img/car-cheetah.jpg" alt="" width="1280" height="720">
+      </a>
+      <div class="ha-bar">
+        <h2 class="ha-h" id="ha-h">Моды недели</h2>
+        <ol class="ha-tabs">
+          <li><a class="ha-tab is-on" href="mod.html?m=leonida-clear-air" data-mod="leonida-clear-air" data-i="0"><span class="ha-t">Leonida Clear Air</span><span class="ha-m num">Графика и&nbsp;ReShade, 12&#8239;480 скачиваний</span></a></li>
+          <li><a class="ha-tab" href="mod.html?m=busy-streets" data-mod="busy-streets" data-i="1"><span class="ha-t">Больше прохожих на&nbsp;пляже и&nbsp;в&nbsp;центре</span><span class="ha-m num">Скрипты и&nbsp;геймплей, 9&#8239;754 скачивания</span></a></li>
+          <li><a class="ha-tab" href="mod.html?m=cheetah-classic" data-mod="cheetah-classic" data-i="2"><span class="ha-t">Cheetah Classic</span><span class="ha-m num">Транспорт, 8&#8239;312 скачиваний</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Каталог сразу под модами недели. Одна сетка из 4 равных колонок (зазор 32, поля 32/16, как у первого экрана):
+       колонка 1 — поиск и категории (ширина ровно одной карточки), колонки 2–4 — сортировка, сетка и «Показать ещё».
+       Две левые линии на весь раздел: край страницы и край сетки. -->
+  <section class="catalog" id="catalog" aria-labelledby="cat-t">
+    <h2 class="display cat-h" id="cat-t" aria-live="polite">Все моды</h2>
+    <div class="cat-body">
+      <!-- категории: список в колонке поиска, число модов по правому краю колонки.
+           Выбранная: название заливается цветом по буквам (.ink, theme.js режет на буквы). -->
+      <div class="cat-side">
+        <form class="find" id="find" role="search" action="index.html#catalog">
+          <label class="sr" for="q">Поиск модов</label>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" name="q" placeholder="Название мода или автор" data-short="Мод или автор" autocomplete="off">
+        </form>
+        <nav class="cats" aria-label="Категории">
+          <a class="cat" href="index.html#catalog" data-cat="all" aria-current="true"><span class="cat-t ink" data-text="Все">Все</span><span class="cat-n num">2 140</span></a>
+          <a class="cat" href="index.html?cat=transport#catalog" data-cat="transport"><span class="cat-t ink" data-text="Транспорт">Транспорт</span><span class="cat-n num">612</span></a>
+          <a class="cat" href="index.html?cat=characters#catalog" data-cat="characters"><span class="cat-t ink" data-text="Персонажи и одежда">Персонажи и&nbsp;одежда</span><span class="cat-n num">304</span></a>
+          <a class="cat" href="index.html?cat=scripts#catalog" data-cat="scripts"><span class="cat-t ink" data-text="Скрипты и геймплей">Скрипты и&nbsp;геймплей</span><span class="cat-n num">231</span></a>
+          <a class="cat" href="index.html?cat=weapons#catalog" data-cat="weapons"><span class="cat-t ink" data-text="Оружие">Оружие</span><span class="cat-n num">188</span></a>
+          <a class="cat" href="index.html?cat=fixes#catalog" data-cat="fixes"><span class="cat-t ink" data-text="Исправления">Исправления</span><span class="cat-n num">178</span></a>
+          <a class="cat" href="index.html?cat=graphics#catalog" data-cat="graphics"><span class="cat-t ink" data-text="Графика и ReShade">Графика и&nbsp;ReShade</span><span class="cat-n num">146</span></a>
+          <a class="cat" href="index.html?cat=maps#catalog" data-cat="maps"><span class="cat-t ink" data-text="Карты и интерьеры">Карты и&nbsp;интерьеры</span><span class="cat-n num">97</span></a>
+          <a class="cat" href="index.html?cat=tools#catalog" data-cat="tools"><span class="cat-t ink" data-text="Инструменты">Инструменты</span><span class="cat-n num">86</span></a>
+        </nav>
+      </div>
+      <div class="cat-main">
+        <div class="cat-head">
+          <div class="sort" role="group" aria-label="Сортировка">
+            <button type="button" aria-pressed="true">Новые</button>
+            <button type="button" aria-pressed="false">Популярные</button>
+            <button type="button" aria-pressed="false">По скачиваниям</button>
+          </div>
+          <div class="sort-sel">
+            <label class="sr" for="sort-sel">Сортировка</label>
+            <select id="sort-sel">
+              <option>Новые</option>
+              <option>Популярные</option>
+              <option>Скачивания</option>
+            </select>
+            <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+          </div>
+        </div>
+        <div class="grid" data-cards="revolver-pack, grassrivers-fog, vc-86-wardrobe, rideout-kit, club-crowd, neon-signs, kalaga-trails, disco-looks, ganado-clean, buggy-handling, stanier-taxi, stock305-wraps"></div>
+        <div class="more"><button class="btn-line" type="button">Показать ещё <span class="num">2 128</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Канал: на той же сетке, что каталог. Текст в колонках 1–2, кадр в колонках 3–4. Верх текста и верх кадра на одной линии. Без плашки. -->
+  <section class="channel" aria-labelledby="ch">
+    <div class="ch-in">
+      <figure class="ch-pic"><img src="../img/vc-day-2.jpg" alt="Неоновая улица Вайс-Сити ночью" loading="lazy" width="1280" height="720"></figure>
+      <div class="ch-copy">
+        <div>
+          <p class="rubric">Канал в Telegram</p>
+          <h2 class="display" id="ch">Новые моды раньше сайта</h2>
+        </div>
+        <div>
+          <p class="ch-p">Первыми пишем о&nbsp;новых модах и&nbsp;о&nbsp;выходе GTA&nbsp;VI на&nbsp;ПК. Если сайт заблокируют, новый адрес будет в&nbsp;канале.</p>
+          <a class="pill" href="https://t.me/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Открыть канал</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 4. Подвал -->
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="mark" href="index.html">gta<b>6</b>mods</a>
+      <p>Фанатский сайт модов GTA VI. Не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск.</p>
+    </div>
+    <ul>
+      <li><a href="#">Предложить мод</a></li>
+      <li><a href="#">Как поставить моды</a></li>
+      <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">Пользовательское соглашение</a></li>
+      <li><a href="#">Пожаловаться, DMCA</a></li>
+      <li><a href="#">English version</a></li>
+    </ul>
+  </div>
+  <div class="foot-low"><span>© 2026 gta6mods</span><span>Файлы проверяет VirusTotal</span></div>
+</footer>
+<script src="lenis.min.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

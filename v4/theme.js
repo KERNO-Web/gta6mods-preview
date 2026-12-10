@@ -1,0 +1,433 @@
+// gta6mods v4: тема = время суток, плавная прокрутка, первый экран, карточки, страница мода, до/после.
+// Начальная тема и класс .wait (прячет первый экран до шрифта и кадра) ставятся инлайн-скриптом в <head>; данные модов — mods.js.
+(function () {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const page = document.body.dataset.page;
+  const MODS = window.MODS || {};
+
+  /* ---------- тема ---------- */
+  const btn = document.querySelector('.time-btn');
+  function label() {
+    if (!btn) return;
+    const night = root.dataset.theme === 'night';
+    btn.setAttribute('aria-label', night ? 'Сейчас ночь. Включить день' : 'Сейчас день. Включить ночь');
+    const t = btn.querySelector('.t-label');
+    if (t) t.textContent = night ? 'Ночь' : 'День';
+  }
+  label();
+  let wipeId = 0;
+  function setTheme(next) {
+    const apply = () => { root.dataset.theme = next; label(); };
+    if (reduce.matches || !document.startViewTransition) { apply(); return; }
+    const id = ++wipeId;
+    root.dataset.wipe = '';
+    const vt = document.startViewTransition(apply);
+    vt.finished.finally(() => { if (id === wipeId) delete root.dataset.wipe; });
+  }
+  window.gtaToggleTheme = function () {
+    const next = root.dataset.theme === 'night' ? 'day' : 'night';
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    setTheme(next);
+  };
+  if (btn) btn.addEventListener('click', window.gtaToggleTheme);
+
+  /* ---------- прокрутка ----------
+     Тачпад Mac листает сам (родная прокрутка: своя инерция, 120 Гц, поток композитора). Раньше Lenis сглаживал
+     и его — инерция поверх инерции, страница «плывёт» и отстаёт от пальцев. Теперь Lenis сглаживает только
+     колесо мыши (ступеньки по 100 px), а тачпад отдаётся браузеру. Поток событий одного жеста не переключается. */
+  let lenis = null;
+  if (window.Lenis && !reduce.matches) {
+    let padUntil = 0;
+    const isPad = (e) => {
+      if (!e || e.type !== 'wheel') return false;
+      const now = performance.now();
+      if (now < padUntil) { padUntil = now + 160; return true; }
+      const wd = e.wheelDeltaY || e.wheelDelta || 0;
+      // колесо мыши: шаг wheelDelta кратен 120 (Chrome, Safari, Edge) или строки (Firefox, deltaMode 1)
+      const pad = e.deltaMode === 0 && (e.deltaX !== 0 || wd === 0 || wd % 120 !== 0);
+      if (pad) padUntil = now + 160;
+      return pad;
+    };
+    lenis = new window.Lenis({
+      lerp: 0.12, wheelMultiplier: 1, anchors: { offset: -88 },
+      virtualScroll: (d) => {
+        if (!isPad(d.event)) return true;
+        if (lenis && lenis.isScrolling === 'smooth') lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+        return false;
+      },
+    });
+    const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  const scrollToEl = (el, done) => {
+    if (lenis) lenis.scrollTo(el, { offset: -88, duration: 1.1, onComplete: done });
+    else { el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); if (done) setTimeout(done, 400); }
+  };
+
+  /* ---------- шапка: сплошная, как только страницу сдвинули ---------- */
+  const top = document.querySelector('.top');
+  if (top) {
+    const upd = () => top.classList.toggle('solid', scrollY > 8);
+    addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+
+  /* ---------- поиск живёт в каталоге; значок в шапке довозит до него и ставит курсор ---------- */
+  const q = document.getElementById('q');
+  const findBtn = document.querySelector('.find-btn');
+  if (findBtn && q && page === 'index') {
+    findBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToEl(document.getElementById('catalog'), () => q.focus({ preventScroll: true }));
+    });
+  }
+  // пришли со страницы мода по значку поиска: курсор сразу в поле
+  if (q && location.hash === '#catalog' && sessionStorage.getItem('find') === '1') {
+    sessionStorage.removeItem('find');
+    setTimeout(() => q.focus({ preventScroll: true }), 300);
+  }
+  if (findBtn && page !== 'index') findBtn.addEventListener('click', () => { try { sessionStorage.setItem('find', '1'); } catch (e) {} });
+
+  /* ---------- карточки ---------- */
+  const fmt = (n) => n.toLocaleString('ru-RU');
+  const src = (n) => `../img/${n}.jpg`;
+  const ICO = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  function card(slug) {
+    const m = MODS[slug];
+    return `<a class="card" href="mod.html?m=${slug}" data-mod="${slug}">
+      <span class="card-fr"><img class="card-pic" src="${src(m.img)}" alt="" width="1280" height="720" decoding="async"></span>
+      <h3>${m.t}</h3>
+      <div class="card-meta"><span>${m.c}</span><span class="n num"><span>${ICO('dl')}<span class="sr">Скачиваний:</span>${fmt(m.d)}</span><span>${ICO('heart')}<span class="sr">Лайков:</span>${fmt(m.l)}</span></span></div>
+    </a>`;
+  }
+  document.querySelectorAll('[data-cards]').forEach((box) => {
+    box.innerHTML = box.dataset.cards.split(',').map((s) => card(s.trim())).join('');
+  });
+  // кадр проявляется, когда загрузился, а не выскакивает построчно
+  const settle = (img) => { if (img.complete && img.naturalWidth) img.classList.add('ld'); else img.addEventListener('load', () => img.classList.add('ld'), { once: true }); };
+
+  const CAT = { 'Транспорт': 'transport', 'Персонажи и одежда': 'characters', 'Скрипты и геймплей': 'scripts', 'Оружие': 'weapons', 'Исправления и производительность': 'fixes', 'Графика и ReShade': 'graphics', 'Карты и интерьеры': 'maps', 'Инструменты': 'tools' };
+
+  /* телефон: строка категорий прокручивается внутри полей, правый край гаснет, пока есть что листать */
+  const catsRow = document.querySelector('.cats');
+  if (catsRow) {
+    const edge = () => catsRow.classList.toggle('at-end', catsRow.scrollLeft + catsRow.clientWidth >= catsRow.scrollWidth - 2);
+    catsRow.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge);
+    edge();
+  }
+
+  /* ---------- первый экран: курсор или фокус на вкладке мода недели → в кадре его мод ----------
+     Состояние одно: .is-on у вкладки (розовая линия) и у кадра. Ссылка кадра ведёт на выбранный мод. */
+  const ha = document.querySelector('.ha');
+  if (ha) {
+    const items = [...ha.querySelectorAll('.ha-tab')];
+    const frame = ha.querySelector('.ha-frame');
+    const pics = [...frame.querySelectorAll('img')];
+    // Смена кадра без провала: снимок прежнего кадра (с его текущим масштабом) кладётся поверх и гаснет,
+    // новый под ним сразу целиком и доседает масштабом. Новый снимок ложится под ещё не погасшие,
+    // поэтому быстрые переключения туда-обратно не дают ни скачка, ни фона сквозь кадр.
+    let cur = 0;
+    const shown = () => pics.find((p) => p.classList.contains('is-on') && getComputedStyle(p).display !== 'none');
+    const pick = (i) => {
+      items.forEach((a, j) => a.classList.toggle('is-on', j === i));
+      if (i === cur) return;
+      cur = i;
+      const was = shown();
+      let ghost = null;
+      if (was) {
+        const cs = getComputedStyle(was);
+        ghost = was.cloneNode();
+        ghost.className = 'ha-ghost';
+        ghost.removeAttribute('fetchpriority');
+        ghost.style.scale = cs.scale;
+        ghost.style.transform = cs.transform;
+        const older = frame.querySelector('.ha-ghost');
+        // быстрый проход по вкладкам: прежние снимки догорают втрое быстрее, без тройной экспозиции
+        frame.querySelectorAll('.ha-ghost').forEach((g) => g.getAnimations().forEach((a) => { a.playbackRate = 3; }));
+        if (older) frame.insertBefore(ghost, older); else frame.append(ghost);
+      }
+      pics.forEach((p) => p.classList.toggle('is-on', Number(p.dataset.i) === i));
+      frame.href = items[i].getAttribute('href');
+      frame.dataset.mod = items[i].dataset.mod;
+      const now = shown();
+      if (now && !reduce.matches) now.animate([{ scale: 1.04 }, { scale: 1 }], { duration: 900, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      if (ghost) ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce.matches ? 200 : 400, easing: 'ease', fill: 'forwards' })
+        .finished.then(() => ghost.remove(), () => ghost.remove());
+    };
+    items.forEach((a, i) => {
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(i); });
+      a.addEventListener('focus', () => pick(i));
+    });
+  }
+
+  /* ---------- заливка выбранного по буквам (.ink) ----------
+     Текст режется на буквы; у каждой свой слой цвета --mark (::after из data-l), который наливается снизу вверх.
+     Волна идёт слева направо, общая длина не зависит от длины названия (--lt от 0 до 1). Слова не рвутся. */
+  document.querySelectorAll('.ink[data-text]').forEach((el) => {
+    const parts = el.textContent.split(/(\s+)/); // пробелы, в т. ч. неразрывные, остаются текстом
+    const n = parts.join('').replace(/\s/g, '').length;
+    let k = 0;
+    el.textContent = '';
+    parts.forEach((p) => {
+      if (!p) return;
+      if (!p.trim()) { el.append(p); return; }
+      const w = document.createElement('span');
+      w.className = 'ink-w';
+      [...p].forEach((c) => {
+        const s = document.createElement('span');
+        s.className = 'ink-l';
+        s.dataset.l = c;
+        s.textContent = c;
+        s.style.setProperty('--lt', n > 1 ? (k++ / (n - 1)).toFixed(3) : 0);
+        w.append(s);
+      });
+      el.append(w);
+    });
+    el.classList.add('ink-split');
+  });
+
+  /* ---------- сортировка и категории (макет: только состояние) ---------- */
+  const sortSel = document.getElementById('sort-sel');
+  const sortBtns = [...document.querySelectorAll('.sort button')];
+  sortBtns.forEach((b, i) => b.addEventListener('click', () => {
+    sortBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (sortSel) sortSel.selectedIndex = i;
+  }));
+  // телефон: сортировка списком — то же состояние, что у кнопок (и та же перестановка сетки)
+  if (sortSel) sortSel.addEventListener('change', () => { const b = sortBtns[sortSel.selectedIndex]; if (b) b.click(); });
+
+  /* ---------- телефон: панель каталога одной строкой ----------
+     Липкая под шапкой, с волоском, когда прилипла; при прокрутке вниз уходит под шапку, вверх — возвращается.
+     Пока в поле курсор, не прячется. Короткая подсказка в поле, чтобы влезла рядом с сортировкой. */
+  const catHead = document.querySelector('.cat-head');
+  if (catHead) {
+    const narrow = matchMedia('(max-width: 900px)');
+    const qi = document.getElementById('q');
+    const ph = () => { if (qi && qi.dataset.short) qi.placeholder = narrow.matches ? qi.dataset.short : 'Название мода или автор'; };
+    ph();
+    narrow.addEventListener('change', ph);
+    let lastY = scrollY, acc = 0;
+    const onScroll = () => {
+      const y = scrollY, dy = y - lastY;
+      lastY = y;
+      const stickTop = parseFloat(getComputedStyle(catHead).top) || 0;
+      const tucked = catHead.classList.contains('tuck');
+      const stuck = tucked || catHead.getBoundingClientRect().top <= stickTop + 1;
+      catHead.classList.toggle('stuck', stuck);
+      if (!narrow.matches || !stuck || catHead.contains(document.activeElement) || document.activeElement === qi) { catHead.classList.remove('tuck'); acc = 0; return; }
+      acc = (Math.sign(dy) === Math.sign(acc) ? acc : 0) + dy;
+      if (acc > 24) catHead.classList.add('tuck');
+      else if (acc < -8) catHead.classList.remove('tuck');
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  const pickCat = (a) => {
+    a.parentElement.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current'));
+    a.setAttribute('aria-current', 'true');
+    const h = document.getElementById('cat-t');
+    if (h) h.textContent = a.dataset.cat === 'all' ? 'Все моды' : a.querySelector('.cat-t').textContent;
+  };
+  document.querySelectorAll('.cats a').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    pickCat(a);
+    history.replaceState(null, '', a.getAttribute('href'));
+  }));
+  const catQ = new URLSearchParams(location.search).get('cat');
+  const catA = catQ && document.querySelector(`.cats a[data-cat="${CSS.escape(catQ)}"]`);
+  if (catA) { pickCat(catA); catA.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+
+  /* переход карточка → мод и сборка шапки мода — в vt.js (грузится в <head>) */
+
+  /* ---------- страница мода (шапку уже заполнил инлайн-скрипт) ---------- */
+  if (page === 'mod') {
+    const qs = new URLSearchParams(location.search);
+    const slug = MODS[qs.get('m')] ? qs.get('m') : 'leonida-clear-air';
+    const m = MODS[slug];
+    const set = (f, v) => document.querySelectorAll(`.m-body [data-f="${f}"]`).forEach((el) => (el.textContent = v));
+    set('author', m.a); set('size', m.size); set('ver', m.v); set('dl', fmt(m.d));
+    document.querySelectorAll('.ba-box img').forEach((el) => (el.src = src(m.img)));
+    // цвет полосы до/после — средний тон кадра мода, притушенный до тёмной ступени (день чуть светлее ночи)
+    const band = document.querySelector('.ba-band');
+    if (band) {
+      const im = new Image();
+      im.src = src(m.img);
+      im.decode().then(() => {
+        const c = document.createElement('canvas'); c.width = 32; c.height = 18;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(im, 0, 0, 32, 18);
+        const px = x.getImageData(0, 0, 32, 18).data;
+        let r = 0, g = 0, b = 0, w = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          const mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]);
+          const sat = (mx - mn) / 255, k = 0.03 + sat * sat; // насыщенные пиксели весят больше: тон кадра, а не серая дымка
+          r += px[i] * k; g += px[i + 1] * k; b += px[i + 2] * k; w += k;
+        }
+        r /= w * 255; g /= w * 255; b /= w * 255;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+        let h = 0;
+        if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        h = Math.round(((h * 60) + 360) % 360);
+        const s = Math.round(Math.min(55, Math.max(36, (d / (1 - Math.abs(mx + mn - 1) || 1)) * 100)));
+        band.style.setProperty('--tone-d', `hsl(${h} ${s}% 24%)`);
+        band.style.setProperty('--tone-n', `hsl(${h} ${Math.round(s * 0.8)}% 22%)`);
+      }).catch(() => {});
+    }
+    const main = document.querySelector('.gal-main');
+    const catHref = `index.html${CAT[m.c] ? `?cat=${CAT[m.c]}` : ''}#catalog`;
+    document.querySelectorAll('[data-f="cat"], [data-f-cat-link]').forEach((el) => (el.href = catHref));
+    document.title = `${m.t} — gta6mods`;
+    const ba = document.getElementById('ba');
+    if (ba && (qs.get('ba') === '0' || !m.ba)) ba.remove();
+    const sim = document.querySelector('[data-similar]');
+    if (sim) {
+      const keys = Object.keys(MODS).filter((k) => k !== slug);
+      const same = keys.filter((k) => MODS[k].c === m.c);
+      sim.innerHTML = same.concat(keys.filter((k) => MODS[k].c !== m.c)).slice(0, 3).map(card).join('');
+    }
+    let swapN = 0;
+    document.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.thumbs button').forEach((x) => x.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'true');
+      const next = b.querySelector('img').src;
+      if (next === main.src) return;
+      const n = ++swapN;
+      const pre = new Image();
+      pre.src = next;
+      (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (n !== swapN) return;
+        main.parentElement.querySelectorAll('.gal-ghost').forEach((g) => g.remove());
+        const ghost = main.cloneNode();
+        ghost.className = 'gal-main gal-ghost';
+        ghost.alt = '';
+        Object.assign(ghost.style, { top: main.offsetTop + 'px', left: main.offsetLeft + 'px', width: main.offsetWidth + 'px', height: main.offsetHeight + 'px' });
+        main.after(ghost);
+        main.src = next;
+        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease', fill: 'forwards' })
+          .finished.then(() => ghost.remove(), () => {});
+      });
+    }));
+  }
+
+  /* ---------- до / после ---------- */
+  document.querySelectorAll('.ba-box').forEach((box) => {
+    const r = box.querySelector('.ba-range');
+    let cur = Number(r.value), raf = 0, last = 0;
+    const paint = () => {
+      box.style.setProperty('--pos', cur + '%');
+      box.style.setProperty('--px', (box.clientWidth * cur) / 100 + 'px');
+    };
+    const tick = (t) => {
+      const target = Number(r.value);
+      const dt = last ? Math.min(t - last, 64) : 16;
+      last = t;
+      cur += (target - cur) * (1 - Math.exp(-dt / 70));
+      if (Math.abs(target - cur) < 0.05) { cur = target; raf = 0; last = 0; paint(); return; }
+      paint();
+      raf = requestAnimationFrame(tick);
+    };
+    r.addEventListener('input', () => {
+      if (reduce.matches) { cur = Number(r.value); paint(); return; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(box);
+    box.classList.add('mv');
+    paint();
+  });
+
+  /* ---------- первый экран: ждём шрифт и кадр, потом заголовок, строка и кадр встают одним движением (CSS, html.go).
+     Вернулись переходом — vt.js уже снял .wait, вступления нет. Остальные кадры вкладок декодируются заранее,
+     чтобы первая смена кадра не ждала распаковки ---------- */
+  // Каталог не встаёт раньше первого экрана: наблюдение за карточками включается, когда .wait снят
+  // (вступлением, страховкой из <head> или возвратом переходом). Первый ряд идёт следом за кадром (+160 мс).
+  let rvBase = 0, startRv;
+  const rvGate = new Promise((r) => { startRv = r; });
+  if (root.classList.contains('wait')) {
+    const mo = new MutationObserver(() => {
+      if (root.classList.contains('wait')) return;
+      mo.disconnect();
+      if (root.classList.contains('go')) { rvBase = 160; setTimeout(() => { rvBase = 0; }, 600); }
+      startRv();
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+  } else startRv();
+  const warm = () => document.querySelectorAll('.ha-frame img:not(.is-on)').forEach((i) => i.decode && i.decode().catch(() => {}));
+  if (page === 'index' && root.classList.contains('wait')) {
+    const imgs = [...document.querySelectorAll('.ha-frame img.is-on')].filter((i) => getComputedStyle(i).display !== 'none');
+    const ready = Promise.all([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      ...imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+    ]);
+    const go = () => { if (!root.classList.contains('wait')) return; root.classList.remove('wait'); root.classList.add('go'); };
+    Promise.race([ready, new Promise((r) => setTimeout(r, 1200))]).then(() => { requestAnimationFrame(go); setTimeout(warm, 1600); });
+  } else { root.classList.remove('wait'); if (page === 'index') setTimeout(warm, 300); }
+
+  /* ---------- каталог: карточки встают, как только край попал в экран ---------- */
+  const STEP = [0, 50, 90, 120, 140];
+  document.querySelectorAll('.card-pic').forEach(settle);
+  if ('IntersectionObserver' in window && page === 'index') {
+    document.querySelectorAll('.catalog .card, .cats, .channel .ch-in').forEach((c) => c.setAttribute('data-rv', ''));
+    const io = new IntersectionObserver((entries) => {
+      const rows = new Map();
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        io.unobserve(el);
+        const key = Math.round(el.getBoundingClientRect().top);
+        if (!rows.has(key)) rows.set(key, []);
+        rows.get(key).push(el);
+      });
+      [...rows.keys()].sort((a, b) => a - b).forEach((k, ri) => {
+        rows.get(k).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).forEach((el, i) => {
+          el.style.setProperty('--d', (reduce.matches ? 0 : rvBase + ri * 70 + (STEP[i] ?? 140)) + 'ms');
+          el.classList.add('in');
+        });
+      });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
+    root.classList.add('mo');
+    rvGate.then(() => document.querySelectorAll('[data-rv]').forEach((el) => io.observe(el)));
+  }
+
+  /* ---------- сетка при смене категории или сортировки ---------- */
+  const grid = document.querySelector('.catalog .grid');
+  let swapT = 0;
+  window.gtaGridSwap = function (update) {
+    if (!grid) { if (update) update(); return; }
+    if (reduce.matches) { if (update) update(); grid.animate([{ opacity: 0.4 }, { opacity: 1 }], 200); return; }
+    clearTimeout(swapT);
+    grid.classList.add('swap');
+    swapT = setTimeout(() => {
+      if (update) update();
+      const cards = [...grid.querySelectorAll('.card')];
+      grid.classList.remove('swap');
+      const vh = innerHeight;
+      const rows = [];
+      cards.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        if (r.top > vh || r.bottom < 0) return;
+        let row = rows.find((x) => Math.abs(x.top - r.top) < 4);
+        if (!row) rows.push((row = { top: r.top, els: [] }));
+        row.els.push(c);
+      });
+      rows.forEach((row, ri) => row.els.forEach((c, i) => c.animate(
+        [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 480, delay: ri * 60 + (STEP[i] ?? 140) / 2, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' })));
+    }, 160);
+  };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.sort button, .cats a');
+    if (!el || el.matches('[aria-current], [aria-pressed="true"]')) return;
+    window.gtaGridSwap();
+  }, true);
+
+  /* ---------- лайк (макет) ---------- */
+  document.querySelectorAll('.btn-like').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', String(!on));
+    const n = b.querySelector('[data-f="likes"]');
+    const v = parseInt(n.textContent.replace(/\D/g, ''), 10) + (on ? -1 : 1);
+    n.textContent = fmt(v);
+  }));
+})();
