@@ -553,4 +553,63 @@
     const v = parseInt(n.textContent.replace(/\D/g, ''), 10) + (on ? -1 : 1);
     n.textContent = fmt(v);
   }));
+
+  /* ---------- подвал: правила лесенкой, кадр из фона темы, буквы gta6mods волной (CSS, раздел 4 «движение»).
+     Один раз: элемент отписывается после входа. Без IO или при reduced-motion data-fm не ставится и ничего не прячется.
+     Сцена стартует, когда в экран попало само слово (иначе на ПК буквы выезжают ниже края), и ждёт декодирования
+     кадра своей темы не дольше 400 мс, чтобы не проявлялся пустой фон и картинка не выскакивала посреди входа. ---------- */
+  const foot = document.querySelector('.foot');
+  if (foot && 'IntersectionObserver' in window && !reduce.matches) {
+    const stage = foot.querySelector('.foot-stage');
+    const word = foot.querySelector('.foot-word');
+    const rules = [...foot.querySelectorAll('.rules li')];
+    foot.setAttribute('data-fm', '');
+    const RSTEP = [0, 80, 140];
+    const playStage = () => {
+      const img = [...foot.querySelectorAll('.foot-scene img')].find((i) => getComputedStyle(i).display !== 'none');
+      if (img) img.loading = 'eager';
+      const ready = img && img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+      Promise.race([ready, new Promise((r) => setTimeout(r, 400))]).then(() => requestAnimationFrame(() => stage.classList.add('in')));
+    };
+    const fio = new IntersectionObserver((entries) => {
+      const batch = [];
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        fio.unobserve(e.target);
+        if (e.target === word) playStage(); else batch.push(e.target);
+      });
+      // прыжок вниз (End, якорь): правила выше вошедшего уже за верхним краем и сами не пересекутся — открываем их тоже
+      const last = Math.max(-1, ...batch.map((li) => rules.indexOf(li)));
+      rules.slice(0, last).forEach((li) => { if (!li.classList.contains('in') && !batch.includes(li)) { fio.unobserve(li); batch.push(li); } });
+      batch.sort((a, b) => rules.indexOf(a) - rules.indexOf(b)).forEach((li, i) => {
+        li.style.setProperty('--d', (RSTEP[i] ?? 140) + 'ms');
+        li.classList.add('in');
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.3 });
+    rules.forEach((li) => fio.observe(li));
+    if (stage && word) fio.observe(word);
+  }
+
+  /* главная кнопка подвала тянется к курсору: до 6 px по горизонтали и 4 px по вертикали, только мышь/тачпад */
+  const go = foot && foot.querySelector('.foot-go');
+  if (go && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce.matches) {
+    let raf = 0, px = 0, py = 0, tx = 0, ty = 0;
+    const pull = () => {
+      raf = 0;
+      const r = go.getBoundingClientRect();
+      // центр без текущего сдвига, иначе кнопка «убегает» от собственного смещения
+      const cx = r.left - tx + r.width / 2, cy = r.top - ty + r.height / 2;
+      const dx = Math.max(-1, Math.min(1, (px - cx) / (r.width / 2)));
+      const dy = Math.max(-1, Math.min(1, (py - cy) / (r.height / 2)));
+      tx = dx * 6; ty = dy * 4;
+      go.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`;
+    };
+    go.addEventListener('pointerenter', () => go.classList.add('pull'));
+    go.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(pull); });
+    go.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(raf); raf = 0; tx = 0; ty = 0;
+      go.classList.remove('pull');
+      go.style.translate = '';
+    });
+  }
 })();

@@ -663,6 +663,40 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
 .gal-ghost { position: absolute; margin: 0; pointer-events: none; }
 .ba-box.mv .ba-line, .ba-box.mv .ba-knob { left: 0; transform: translateX(var(--px)); }
 
+/* --- 4. подвал (motion-designer, 11.12). Один раз, по месту. Без JS и при reduced-motion всё стоит сразу:
+   прятать разрешено только при data-fm на .foot, его ставит theme.js.
+   Правила встают лесенкой, когда сами вошли в экран (на телефоне каждое своё). Кадр проявляется из фона темы
+   (ночью из тёмного, днём из светлого) и доседает масштабом; буквы gta6mods поднимаются волной с сужающимся шагом,
+   «6» стартует последней, с большего хода и дольше — садится последней.
+   Кадр двигают отдельные свойства: opacity и scale — вход, translate — параллакс, поэтому они не спорят.
+   Анимации на .foot-scene, а не на img: картинка другой темы выходит из display:none и иначе проиграла бы вход заново. --- */
+.foot[data-fm] .rules li:not(.in), .foot[data-fm] .foot-stage:not(.in) :is(.foot-scene, .ch) { opacity: 0; }
+.foot .rules li.in { --rise: 16px; animation: mo-rise var(--d-in) var(--ease) var(--d, 0ms) backwards; }
+.foot-stage.in .foot-scene { animation: mo-fade 1400ms var(--ease) backwards, mo-scale 1600ms var(--ease) backwards; }
+/* буквы выезжают из-под нижнего края слова, а не поверх ссылок под ним: маска clip-path (вёрстку не трогает),
+   сверху и по бокам с запасом. Низ коробки слова — линия descent шрифта, она ~0,16em ниже хвоста «g» и под ссылками,
+   поэтому край маски поднят на 0,12em: хвост «g» целый, «6» на подъёме не наезжает на строку ссылок */
+.foot[data-fm] .foot-word { clip-path: inset(-60% -4% .12em -4%); }
+.foot-stage.in .ch { --rise: .28em; animation: mo-rise var(--d-frame) var(--ease) backwards;
+  animation-delay: calc(120ms + var(--i) * 60ms - var(--i) * var(--i) * 3ms); }
+.foot-stage.in b.ch { --rise: .5em; animation-duration: 1100ms; animation-delay: 420ms; }
+/* главная кнопка тянется к курсору (translate ставит theme.js, только hover + точный указатель):
+   следует за курсором коротко, возвращается мягче. Нажатие (transform: scale) с этим не спорит */
+.foot-go { transition: background-color 160ms var(--ease), transform var(--d-press) var(--ease), translate var(--d-hover) var(--ease); }
+.foot-go.pull { transition-duration: 160ms, var(--d-press), var(--d-ui); }
+/* параллакс глубины: пока подвал въезжает в экран, кадр отстаёт от слова и встаёт на место ровно в конце страницы
+   (полный вход .foot = низ страницы). Таймлайн на .foot, а не на сцене: .foot с overflow:hidden сам скролл-контейнер,
+   и таймлайн внутри него стоял бы на месте. Только ПК; финальная позиция = принятая вёрстка. Нет поддержки — кадр стоит */
+@keyframes foot-par { from { translate: 0 -4cqi; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+    .foot { view-timeline: --foot-st block; }
+    .foot-scene { animation: foot-par linear both; animation-timeline: --foot-st; animation-range: entry 35% entry 100%; }
+    .foot-stage.in .foot-scene { animation: mo-fade 1400ms var(--ease) backwards, mo-scale 1600ms var(--ease) backwards, foot-par linear both;
+      animation-timeline: auto, auto, --foot-st; animation-range: normal, normal, entry 35% entry 100%; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* без сдвигов и масштаба: только мягкое проявление */
   html.mo .card[data-rv].in .card-pic, html.hp-go .m-hero .hero-pic img { animation: none !important; }
@@ -673,6 +707,8 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .card:hover .card-pic, .ha-frame:hover img.is-on { transform: none !important; }
   .ink::after, .ink-l::after, :is(.is-on, [aria-current]) > .ink .ink-l::after { transition: none; }
   .pill:active, .pill:active .ico { transform: none; }
+  .foot .rules li.in, .foot-stage.in :is(.foot-scene, .ch) { animation: none !important; }
+  .foot-go { translate: none !important; }
 }
 
 /* =========================== телефон =========================== */
