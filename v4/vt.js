@@ -84,7 +84,8 @@
   // темнее, другим кадрированием) и всё это проявлялось полупрозрачно поверх старой — это и было «моргание».
   function heroMap(s) {
     var hero = document.querySelector('.m-hero');
-    if (!hero) return null;
+    // логотип вписан, а не обрезан (fit), или кадра нет вовсе (blank): совмещать не с чем, окно просто растёт из рамки
+    if (!hero || hero.querySelector('.hero-pic.fit, .hero-pic.blank')) return null;
     var hr = hero.getBoundingClientRect();
     var img = hero.querySelector('.hero-pic img');
     var iw = (img && (img.naturalWidth || +img.getAttribute('width'))) || 16;

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предложить мод — gta6mods</title>
+<script>(function(){var d=document.documentElement,t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=7&&h<19?'day':'night'}d.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="mods.js"></script>
+</head>
+<body data-page="submit">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+  <symbol id="i-shield-ok" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+</svg>
+<div id="dusk" aria-hidden="true"></div>
+
+<header class="top solid">
+  <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
+  <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
+</header>
+
+<main>
+  <!-- Заявка «Предложить мод». Отправляет JSON на POST /api/submissions (dialogs.js): fileUrl, modTitle, authorName, contact,
+       description, rightsConfirmed, website (ловушка для ботов), lang. Категория, раннер и согласие автора пока уходят в описание:
+       своих полей у заявки на сервере нет. Подписи слева в первой колонке сетки, поля во второй и третьей. -->
+  <section class="sub" aria-labelledby="sub-h">
+    <h1 class="soon-h" id="sub-h">Предложить мод</h1>
+    <p class="soon-sub">Пришлите ссылку на&nbsp;мод: проверим права и&nbsp;файл и&nbsp;опубликуем. Файл остаётся у&nbsp;автора, у&nbsp;нас ссылка на&nbsp;первоисточник.</p>
+    <form class="form" id="sub-form" novalidate>
+      <div class="fgroup">
+        <h2>Мод</h2>
+        <p class="fgroup-t">Что за&nbsp;мод и&nbsp;где лежит файл</p>
+        <div class="fields">
+          <div class="fld" data-f="fileUrl"><label for="c-fileUrl">Ссылка на&nbsp;мод</label><input class="inp" id="c-fileUrl" name="fileUrl" type="url" inputmode="url" placeholder="https://github.com/автор/мод/releases" aria-describedby="h-fileUrl e-fileUrl"><p class="hint" id="h-fileUrl">Релиз на&nbsp;GitHub, страница на&nbsp;Fluxer или сайт автора</p><p class="err" id="e-fileUrl"></p></div>
+          <div class="fld" data-f="modTitle"><label for="c-modTitle">Название</label><input class="inp" id="c-modTitle" name="modTitle" maxlength="120" aria-describedby="e-modTitle"><p class="err" id="e-modTitle"></p></div>
+          <div class="fld" data-f="category"><label for="c-category">Категория <span class="opt">по&nbsp;желанию</span></label><select class="inp" id="c-category" name="category"><option value="">Не знаю</option><option>Лаунчеры</option><option>Персонажи и геймплей</option><option>Загрузчики модов</option><option>Меню и трейнеры</option><option>Утилиты</option><option>Совместная игра</option><option>Графика</option><option>Другое</option></select><p class="err" id="e-category"></p></div>
+          <div class="fld" data-f="runsOn"><label for="c-runsOn">На&nbsp;чём работает <span class="opt">по&nbsp;желанию</span></label><input class="inp" id="c-runsOn" name="runsOn" placeholder="Например, LarpCity и larp-amd, сборка 1.0.2.1" aria-describedby="h-runsOn"><p class="hint" id="h-runsOn">Раннер и&nbsp;версия игры, на&nbsp;которых мод проверяли</p><p class="err" id="e-runsOn"></p></div>
+          <div class="fld" data-f="description"><label for="c-description">Коротко, что делает <span class="opt">по&nbsp;желанию</span></label><textarea class="inp" id="c-description" name="description" rows="4" maxlength="5000" placeholder="Что меняет в игре и как включить"></textarea><p class="err" id="e-description"></p></div>
+        </div>
+      </div>
+      <div class="fgroup">
+        <h2>Автор и&nbsp;права</h2>
+        <p class="fgroup-t">Публикуем только с&nbsp;согласия автора мода</p>
+        <div class="fields">
+          <div class="fld" data-f="authorName"><label for="c-authorName">Автор мода, ник</label><input class="inp" id="c-authorName" name="authorName" maxlength="80" autocomplete="nickname" aria-describedby="e-authorName"><p class="err" id="e-authorName"></p></div>
+          <div class="fld" data-f="rights">
+            <fieldset class="choice"><legend>Кто присылает</legend>
+              <label class="opt-row"><input type="radio" name="rights" value="author"><span><b>Я автор</b><small>Мод сделал я, ссылка ведёт на мой репозиторий или сайт</small></span></label>
+              <label class="opt-row"><input type="radio" name="rights" value="allowed"><span><b>Я не автор, но автор разрешил</b><small>Покажите, где он это разрешил</small></span></label>
+            </fieldset><p class="err" id="e-rights"></p>
+          </div>
+          <div class="fld" data-f="consent" hidden>
+            <label for="c-consentUrl">Где автор разрешил</label>
+            <input class="inp" id="c-consentUrl" name="consentUrl" placeholder="Ссылка на сообщение, пост или README" aria-describedby="e-consent">
+            <label class="file-in"><input class="sr" type="file" name="consentShot" accept="image/*"><span class="btn-line">Приложить скрин</span><span class="file-name">или скрин переписки с&nbsp;автором</span></label>
+            <p class="err" id="e-consent"></p>
+          </div>
+        </div>
+      </div>
+      <div class="fgroup">
+        <h2>Связь</h2>
+        <p class="fgroup-t">Статус заявки всегда будет по&nbsp;ссылке, которую дадим после отправки</p>
+        <div class="fields">
+          <div class="fld" data-f="contact"><label for="c-contact">Контакт для ответа <span class="opt">по&nbsp;желанию</span></label><input class="inp" id="c-contact" name="contact" placeholder="@ник в Telegram, ник в Discord или почта" aria-describedby="h-contact e-contact"><p class="hint" id="h-contact">Напишем, если в&nbsp;заявке нужно что-то поправить</p><p class="err" id="e-contact"></p></div>
+        </div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="f-send">
+        <div>
+          <div class="fld" data-f="agree"><label class="check-row"><input type="checkbox" name="agree" value="1"><span>Согласен с&nbsp;<a href="terms.html" target="_blank">пользовательским соглашением</a> и&nbsp;подтверждаю, что могу публиковать этот мод</span></label><p class="err" id="e-agree"></p></div>
+          <p class="f-sum" role="alert" hidden></p>
+          <button class="pill" type="submit">Отправить заявку</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Подвал-постер (круг 5, приём постера GTA VI «3 DAYS»): кадр на весь подвал в три слоя.
+     Небо (.foot-scene) → кремовое gta6mods в небе (.foot-word) → город вырезан и стоит перед буквами (.foot-cut).
+     День: залив с яхтами, ночь: ночной Вайс-Сити. Под словом обращение к авторам и три правила, ниже ссылки и юридика
+     на вуали цвета темы. Одинаковый на всех страницах. Хуки моушна: .foot-scene, .foot-stage, .foot-word .ch, .foot-cut, .foot-go. -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-stage">
+      <div class="foot-scene" aria-hidden="true"><img class="is-day" data-src="../img/4k/web/foot-day-sky-1920.webp" data-srcset="../img/4k/web/foot-day-sky-1920.webp 1920w, ../img/4k/web/foot-day-sky-2560.webp 2560w, ../img/4k/web/foot-day-sky-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1315" loading="lazy" decoding="async"><img class="is-night" data-src="../img/4k/web/foot-night-sky-1920.webp" data-srcset="../img/4k/web/foot-night-sky-1920.webp 1920w, ../img/4k/web/foot-night-sky-2560.webp 2560w, ../img/4k/web/foot-night-sky-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1210" loading="lazy" decoding="async"></div>
+      <p class="foot-word" aria-hidden="true"><span class="ch" style="--i:0">g</span><span class="ch" style="--i:1">t</span><span class="ch" style="--i:2">a</span><b class="ch" style="--i:3">6</b><span class="ch" style="--i:4">m</span><span class="ch" style="--i:5">o</span><span class="ch" style="--i:6">d</span><span class="ch" style="--i:7">s</span></p>
+      <div class="foot-cut" aria-hidden="true"><img class="is-day" data-src="../img/4k/web/foot-day-city-1920.webp" data-srcset="../img/4k/web/foot-day-city-1920.webp 1920w, ../img/4k/web/foot-day-city-2560.webp 2560w, ../img/4k/web/foot-day-city-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1315" loading="lazy" decoding="async"><img class="is-night" data-src="../img/4k/web/foot-night-city-1920.webp" data-srcset="../img/4k/web/foot-night-city-1920.webp 1920w, ../img/4k/web/foot-night-city-2560.webp 2560w, ../img/4k/web/foot-night-city-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1210" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="foot-cta">
+      <p class="foot-label">Для авторов</p>
+      <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
+      <a class="pill foot-go" href="submit.html">Предложить свой мод</a>
+      <ul class="rules" aria-label="Как мы публикуем моды">
+        <li><b class="rule-h">Только с&nbsp;согласия автора</b><span class="rule-t">Файл берём со&nbsp;страницы автора, без установщиков и&nbsp;рекламы</span></li>
+        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="terms.html#files">Как проверяем</a></li>
+        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#complaint" data-complaint="">Пожаловаться на&nbsp;мод</a></li>
+      </ul>
+    </div>
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Ссылки сайта">
+        <a href="index.html#catalog">Все моды</a>
+        <a href="check.html">Проверить файл</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Документы">
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="dmca.html">DMCA и&nbsp;правообладателям</a>
+      </nav>
+    </div>
+    <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
+  </div>
+</footer>
+<script src="lenis.min.js"></script>
+<script src="theme.js"></script>
+<script src="dialogs.js"></script>
+</body>
+</html>

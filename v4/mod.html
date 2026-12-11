@@ -32,35 +32,35 @@
 
 <header class="top">
   <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
-  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
-  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
   <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
 </header>
 
 <main>
   <section class="m-hero" aria-labelledby="m-t">
-    <div class="hero-pic">
-      <img class="is-day" src="../img/city-day.jpg" alt="" width="1280" height="720" fetchpriority="high">
-      <img class="is-night" src="../img/boat-squalo.jpg" alt="" width="1280" height="720">
+    <div class="hero-pic dim">
+      <img alt="" width="1280" height="720" fetchpriority="high">
     </div>
-    <script>/* кадр ставим сразу при разборе, а не в конце страницы: иначе перелёт снимает пустую шапку */
-    (function(){var q=new URLSearchParams(location.search).get('m'),nf=!!q&&!MODS[q],m=nf?{img:'swamp'}:MODS[q]||MODS['leonida-clear-air'],p=document.currentScript.previousElementSibling,d=p.querySelector('.is-day'),n=p.querySelector('.is-night');if(nf)document.documentElement.dataset.nf='';d.src='../img/'+m.img+'.jpg';if(m.night)n.src='../img/'+m.night+'.jpg';else{n.remove();d.classList.remove('is-day');p.classList.add('dim')}})();</script>
+    <script>/* кадр ставим сразу при разборе, а не в конце страницы: иначе перелёт снимает пустую шапку.
+       Обложка из репозитория автора; логотип (fit) вписан целиком над названием; нет обложки — ровный фон.
+       Неизвестный мод — кадр игры, как у страницы «не найдено» */
+    (function(){var q=new URLSearchParams(location.search).get('m'),nf=!!q&&!MODS[q],m=nf?null:MODS[q]||MODS.vise,p=document.currentScript.previousElementSibling,i=p.querySelector('img'),u=nf?'../img/swamp.jpg':modPic(m);if(nf)document.documentElement.dataset.nf='';if(u)i.src=u;else{i.remove();p.classList.add('blank')}if(m&&m.fit)p.classList.add('fit')})();</script>
     <div class="m-copy">
       <div>
-        <p class="rubric"><a href="index.html?cat=graphics#catalog" data-f="cat">Графика и ReShade</a></p>
-        <h1 class="m-title" id="m-t" data-f="title">Leonida Clear Air</h1>
-        <p class="m-lede">Убирает дымку над Вайс-Сити и&nbsp;Кис, возвращает нейтральный цвет неба и&nbsp;воды.</p>
+        <p class="rubric"><a href="index.html?cat=loaders#catalog" data-f="cat">Загрузчики модов</a></p>
+        <h1 class="m-title" id="m-t" data-f="title">VISE: загрузчик модов и скриптов</h1>
+        <p class="m-lede">Ставит моды на&nbsp;C++ и&nbsp;скрипты на&nbsp;Luau, в&nbsp;комплекте меню-трейнер.</p>
       </div>
       <div class="m-act" id="download">
-        <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
-        <button class="btn-like" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr">Нравится, сейчас</span><span class="num" data-f="likes">1 204</span></button>
+        <a class="pill" href="https://github.com/letilav0/VISE/releases/tag/v0.4.0" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать с GitHub</a>
+        <button class="btn-like" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="sr">Нравится</span><span class="num" data-f="likes"></span></button>
       </div>
     </div>
     <script>/* текст шапки тоже сразу, чтобы в перелёте не сменился на глазах */
     (function(){var q=new URLSearchParams(location.search).get('m');
     /* неизвестный мод: не подставляем другой молча, а говорим прямо и ведём в каталог */
     if(q&&!MODS[q]){document.querySelector('.m-title').textContent='Мод не найден';document.querySelector('.rubric').remove();document.querySelector('.m-lede').textContent='Такого мода нет в каталоге: ссылка устарела или в ней опечатка.';document.querySelector('.m-act').innerHTML='<a class="pill" href="index.html#catalog">Все моды</a>';document.title='Мод не найден — gta6mods';return}
-    var m=MODS[q]||MODS['leonida-clear-air'],f=function(k,v){document.querySelectorAll('.m-copy [data-f="'+k+'"]').forEach(function(e){e.textContent=v})};f('title',m.t);f('cat',m.c);f('size',m.size);f('likes',m.l?m.l.toLocaleString('ru-RU'):'');var l=document.querySelector('.m-lede');if(m.lede)l.textContent=m.lede;else if(m.img!=='city-day')l.remove();
+    var m=MODS[q]||MODS.vise,f=function(k,v){document.querySelectorAll('.m-copy [data-f="'+k+'"]').forEach(function(e){e.textContent=v})};f('title',m.t);f('cat',m.c);f('likes',m.l?m.l.toLocaleString('ru-RU'):'');var l=document.querySelector('.m-lede');if(m.lede)l.textContent=m.lede;else l.remove();
     /* файл лежит у автора (GitHub, Fluxer): кнопка ведёт на релиз через наш счётчик переходов, размер не показываем — его знает только источник */
     if(m.src){var a=document.querySelector('.m-copy .pill');a.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать с '+({github:'GitHub',fluxer:'Fluxer'}[m.src.kind]||'сайта автора');a.href='https://github.com/'+m.src.repo+(m.src.tag?'/releases/tag/'+m.src.tag:'');a.target='_blank';a.rel='noopener';
     /* тест 5 секунд: под кнопкой сразу видно, что нужен ПК-порт, и ссылка на таблицу раннеров */
@@ -113,12 +113,12 @@
         <svg class="ico" aria-hidden="true"><use href="#i-shield-ok"/></svg>
         <div>
           <p class="av-h">Угроз не&nbsp;нашли</p>
-          <p class="av-m">Антивирус проверил архив 4&nbsp;декабря. <a href="#">Отчёт VirusTotal</a>&nbsp;· <a href="check.html">Проверить свой файл</a></p>
+          <p class="av-m">Антивирус проверил файл релиза 0.4.0. <a href="check.html">Проверить свой файл</a></p>
         </div>
       </div>
-      <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
+      <a class="pill" href="https://github.com/letilav0/VISE/releases/tag/v0.4.0" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать с GitHub</a>
       <p class="pass-note">Файл с&nbsp;сайта автора, без установщиков и&nbsp;рекламы</p>
-      <a class="report" href="#">Пожаловаться на мод</a>
+      <a class="report" href="#complaint" data-complaint="vise">Пожаловаться на мод</a>
     </aside>
   </div>
   <script>/* текст «Что меняет» — свой у каждого мода; скриншотов и шагов нет — блоков нет (страница полная и без них).
@@ -144,7 +144,7 @@
   <section class="m-sec" aria-labelledby="sim-t">
     <div class="sec-head">
       <h2 class="display" id="sim-t">Похожие моды</h2>
-      <a href="index.html?cat=graphics#catalog" data-f-cat-link>Вся категория</a>
+      <a href="index.html?cat=loaders#catalog" data-f-cat-link>Вся категория</a>
     </div>
     <div class="grid sim" data-similar></div>
   </section>
@@ -164,21 +164,21 @@
     <div class="foot-cta">
       <p class="foot-label">Для авторов</p>
       <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
-      <a class="pill foot-go" href="#">Предложить свой мод</a>
+      <a class="pill foot-go" href="submit.html">Предложить свой мод</a>
       <ul class="rules" aria-label="Как мы публикуем моды">
         <li><b class="rule-h">Только с&nbsp;согласия автора</b><span class="rule-t">Файл берём со&nbsp;страницы автора, без установщиков и&nbsp;рекламы</span></li>
-        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="check.html">Как проверяем</a></li>
-        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#">Пожаловаться на&nbsp;мод</a></li>
+        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="terms.html#files">Как проверяем</a></li>
+        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#complaint" data-complaint="">Пожаловаться на&nbsp;мод</a></li>
       </ul>
     </div>
     <div class="foot-row">
       <nav class="foot-nav" aria-label="Ссылки сайта">
-        <a href="#">Как поставить моды</a>
-        <a href="#">English version</a>
+        <a href="index.html#catalog">Все моды</a>
+        <a href="check.html">Проверить файл</a>
       </nav>
       <nav class="foot-nav" aria-label="Документы">
-        <a href="#">Пользовательское соглашение</a>
-        <a href="#">DMCA</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="dmca.html">DMCA и&nbsp;правообладателям</a>
       </nav>
     </div>
     <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
@@ -186,5 +186,6 @@
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>
+<script src="dialogs.js"></script>
 </body>
 </html>

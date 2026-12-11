@@ -29,38 +29,39 @@
 
 <header class="top">
   <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
-  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
-  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
   <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
 </header>
 
 <main>
-  <!-- 1. Первый экран (вариант A «Экран»): что за сайт → большой кадр мода недели в полях страницы →
-       внизу кадра три мода недели вкладками одной ширины. Выбранная с розовой линией, кадр — её; кадр ведёт на выбранный мод. -->
+  <!-- 1. Первый экран (вариант A «Экран»): что за сайт → большой кадр мода в полях страницы →
+       внизу кадра три мода вкладками одной ширины. Выбранная с розовой линией, кадр — её; кадр ведёт на выбранный мод.
+       Меню в левом углу кадра Protagonist Swap — интерфейс самого мода из скриншота автора, не обрезаем.
+       11.12: демо-моды удалены. Вкладки — три настоящих мода с релизом на этой неделе, у которых в репозитории есть кадр
+       из игры или баннер (лаунчеры с окнами программ в кадр не ставим). Под названием категория и версия с датой релиза. -->
   <section class="ha" aria-labelledby="ha-h">
     <div class="ha-intro">
       <h1 class="ha-h1">Моды для GTA&nbsp;VI</h1>
-      <p class="ha-sub">Без регистрации. <span class="num">2&#8239;140</span> файлов, каждый проверен антивирусом</p>
+      <p class="ha-sub">Без регистрации. <span class="num" data-count>18</span> модов с&nbsp;GitHub, файл каждого проверен антивирусом</p>
     </div>
     <div class="ha-screen">
-      <a class="ha-frame" href="mod.html?m=leonida-clear-air" data-mod="leonida-clear-air" tabindex="-1" aria-hidden="true">
-        <img class="is-on is-day" data-i="0" src="../img/city-day.jpg" alt="" width="1280" height="720" fetchpriority="high">
-        <img class="is-on is-night" data-i="0" src="../img/boat-squalo.jpg" alt="" width="1280" height="720">
-        <img data-i="1" src="../img/keys-2.jpg" alt="" width="1280" height="720">
-        <img data-i="2" src="../img/car-cheetah.jpg" alt="" width="1280" height="720">
+      <a class="ha-frame" href="mod.html?m=protagonist-swap-mod" data-mod="protagonist-swap-mod" tabindex="-1" aria-hidden="true">
+        <img class="is-on" data-i="0" src="../img/gh/protagonist-swap-mod.jpg" alt="" width="1280" height="720" fetchpriority="high">
+        <img data-i="1" src="../img/gh/vise.jpg" alt="" width="1280" height="643">
+        <img data-i="2" src="../img/gh/4-players-co-op.jpg" alt="" width="1031" height="657">
       </a>
       <div class="ha-bar">
-        <h2 class="ha-h" id="ha-h">Моды недели</h2>
+        <h2 class="ha-h" id="ha-h">Вышли на&nbsp;этой неделе</h2>
         <ol class="ha-tabs">
-          <li><a class="ha-tab is-on" href="mod.html?m=leonida-clear-air" data-mod="leonida-clear-air" data-i="0"><span class="ha-t">Leonida Clear Air</span><span class="ha-m num">Графика и&nbsp;ReShade, 12&#8239;480 скачиваний</span></a></li>
-          <li><a class="ha-tab" href="mod.html?m=busy-streets" data-mod="busy-streets" data-i="1"><span class="ha-t">Больше прохожих на&nbsp;пляже и&nbsp;в&nbsp;центре</span><span class="ha-m num">Скрипты и&nbsp;геймплей, 9&#8239;754 скачивания</span></a></li>
-          <li><a class="ha-tab" href="mod.html?m=cheetah-classic" data-mod="cheetah-classic" data-i="2"><span class="ha-t">Cheetah Classic</span><span class="ha-m num">Транспорт, 8&#8239;312 скачиваний</span></a></li>
+          <li><a class="ha-tab is-on" href="mod.html?m=protagonist-swap-mod" data-mod="protagonist-swap-mod" data-i="0"><span class="ha-t">Protagonist Swap: играть за&nbsp;второстепенного персонажа</span><span class="ha-m num">Персонажи и&nbsp;геймплей, alpha 2.1 от&nbsp;9&nbsp;декабря</span></a></li>
+          <li><a class="ha-tab" href="mod.html?m=vise" data-mod="vise" data-i="1"><span class="ha-t">VISE: загрузчик модов и&nbsp;скриптов</span><span class="ha-m num">Загрузчики модов, 0.4.0 от&nbsp;11&nbsp;декабря</span></a></li>
+          <li><a class="ha-tab" href="mod.html?m=4-players-co-op" data-mod="4-players-co-op" data-i="2"><span class="ha-t">4 Players Co-op: сюжет на&nbsp;2&#8288;-&#8288;4 игроков</span><span class="ha-m num">Совместная игра, 1.0.0 от&nbsp;9&nbsp;декабря</span></a></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 2. Каталог сразу под модами недели. Одна сетка из 4 равных колонок (зазор 32, поля 32/16, как у первого экрана):
+  <!-- 2. Каталог сразу под первым экраном. Одна сетка из 4 равных колонок (зазор 32, поля 32/16, как у первого экрана):
        колонка 1 — поиск и категории (ширина ровно одной карточки), колонки 2–4 — сортировка, сетка и «Показать ещё».
        Две левые линии на весь раздел: край страницы и край сетки. -->
   <section class="catalog" id="catalog" aria-labelledby="cat-t">
@@ -74,37 +75,26 @@
           <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
           <input id="q" type="search" name="q" placeholder="Название мода или автор" data-short="Мод или автор" autocomplete="off">
         </form>
-        <nav class="cats" aria-label="Категории">
-          <a class="cat" href="index.html#catalog" data-cat="all" aria-current="true"><span class="cat-t ink" data-text="Все">Все</span><span class="cat-n num">2 140</span></a>
-          <a class="cat" href="index.html?cat=transport#catalog" data-cat="transport"><span class="cat-t ink" data-text="Транспорт">Транспорт</span><span class="cat-n num">612</span></a>
-          <a class="cat" href="index.html?cat=characters#catalog" data-cat="characters"><span class="cat-t ink" data-text="Персонажи и одежда">Персонажи и&nbsp;одежда</span><span class="cat-n num">304</span></a>
-          <a class="cat" href="index.html?cat=scripts#catalog" data-cat="scripts"><span class="cat-t ink" data-text="Скрипты и геймплей">Скрипты и&nbsp;геймплей</span><span class="cat-n num">231</span></a>
-          <a class="cat" href="index.html?cat=weapons#catalog" data-cat="weapons"><span class="cat-t ink" data-text="Оружие">Оружие</span><span class="cat-n num">188</span></a>
-          <a class="cat" href="index.html?cat=fixes#catalog" data-cat="fixes"><span class="cat-t ink" data-text="Исправления">Исправления</span><span class="cat-n num">178</span></a>
-          <a class="cat" href="index.html?cat=graphics#catalog" data-cat="graphics"><span class="cat-t ink" data-text="Графика и ReShade">Графика и&nbsp;ReShade</span><span class="cat-n num">146</span></a>
-          <a class="cat" href="index.html?cat=maps#catalog" data-cat="maps"><span class="cat-t ink" data-text="Карты и интерьеры">Карты и&nbsp;интерьеры</span><span class="cat-n num">97</span></a>
-          <a class="cat" href="index.html?cat=tools#catalog" data-cat="tools"><span class="cat-t ink" data-text="Инструменты">Инструменты</span><span class="cat-n num">86</span></a>
-        </nav>
+        <!-- категории и числа строит theme.js из MOD_CATS и данных (mods.js): пустых категорий нет -->
+        <nav class="cats" aria-label="Категории"></nav>
       </div>
       <div class="cat-main">
         <div class="cat-head">
           <div class="sort" role="group" aria-label="Сортировка">
-            <button type="button" aria-pressed="true">Новые</button>
-            <button type="button" aria-pressed="false">Популярные</button>
-            <button type="button" aria-pressed="false">По скачиваниям</button>
+            <button type="button" aria-pressed="true" data-sort="new">Новые</button>
+            <button type="button" aria-pressed="false" data-sort="stars">По звёздам GitHub</button>
           </div>
           <div class="sort-sel">
             <label class="sr" for="sort-sel">Сортировка</label>
             <select id="sort-sel">
               <option>Новые</option>
-              <option>Популярные</option>
-              <option>Скачивания</option>
+              <option>По звёздам GitHub</option>
             </select>
             <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
           </div>
         </div>
-        <div class="grid" data-cards="revolver-pack, grassrivers-fog, vc-86-wardrobe, rideout-kit, club-crowd, neon-signs, kalaga-trails, disco-looks, ganado-clean, buggy-handling, stanier-taxi, stock305-wraps"></div>
-        <div class="more"><button class="btn-line" type="button">Показать ещё <span class="num">2 128</span></button></div>
+        <!-- сетку собирает theme.js: категория, сортировка и поиск. Все моды помещаются, «Показать ещё» вернётся, когда их станет больше 24 -->
+        <div class="grid"></div>
       </div>
     </div>
   </section>
@@ -125,21 +115,21 @@
     <div class="foot-cta">
       <p class="foot-label">Для авторов</p>
       <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
-      <a class="pill foot-go" href="#">Предложить свой мод</a>
+      <a class="pill foot-go" href="submit.html">Предложить свой мод</a>
       <ul class="rules" aria-label="Как мы публикуем моды">
         <li><b class="rule-h">Только с&nbsp;согласия автора</b><span class="rule-t">Файл берём со&nbsp;страницы автора, без установщиков и&nbsp;рекламы</span></li>
-        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="check.html">Как проверяем</a></li>
-        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#">Пожаловаться на&nbsp;мод</a></li>
+        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="terms.html#files">Как проверяем</a></li>
+        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#complaint" data-complaint="">Пожаловаться на&nbsp;мод</a></li>
       </ul>
     </div>
     <div class="foot-row">
       <nav class="foot-nav" aria-label="Ссылки сайта">
-        <a href="#">Как поставить моды</a>
-        <a href="#">English version</a>
+        <a href="index.html#catalog">Все моды</a>
+        <a href="check.html">Проверить файл</a>
       </nav>
       <nav class="foot-nav" aria-label="Документы">
-        <a href="#">Пользовательское соглашение</a>
-        <a href="#">DMCA</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="dmca.html">DMCA и&nbsp;правообладателям</a>
       </nav>
     </div>
     <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
@@ -147,5 +137,6 @@
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>
+<script src="dialogs.js"></script>
 </body>
 </html>

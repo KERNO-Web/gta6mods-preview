@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="mods.js"></script>
 </head>
 <body data-page="soon">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,8 +29,7 @@
 
 <header class="top solid">
   <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
-  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
-  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
   <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
 </header>
 
@@ -68,21 +68,21 @@
     <div class="foot-cta">
       <p class="foot-label">Для авторов</p>
       <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
-      <a class="pill foot-go" href="#">Предложить свой мод</a>
+      <a class="pill foot-go" href="submit.html">Предложить свой мод</a>
       <ul class="rules" aria-label="Как мы публикуем моды">
         <li><b class="rule-h">Только с&nbsp;согласия автора</b><span class="rule-t">Файл берём со&nbsp;страницы автора, без установщиков и&nbsp;рекламы</span></li>
-        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="check.html">Как проверяем</a></li>
-        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#">Пожаловаться на&nbsp;мод</a></li>
+        <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="terms.html#files">Как проверяем</a></li>
+        <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#complaint" data-complaint="">Пожаловаться на&nbsp;мод</a></li>
       </ul>
     </div>
     <div class="foot-row">
       <nav class="foot-nav" aria-label="Ссылки сайта">
-        <a href="#">Как поставить моды</a>
-        <a href="#">English version</a>
+        <a href="index.html#catalog">Все моды</a>
+        <a href="check.html">Проверить файл</a>
       </nav>
       <nav class="foot-nav" aria-label="Документы">
-        <a href="#">Пользовательское соглашение</a>
-        <a href="#">DMCA</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="dmca.html">DMCA и&nbsp;правообладателям</a>
       </nav>
     </div>
     <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
@@ -90,5 +90,6 @@
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>
+<script src="dialogs.js"></script>
 </body>
 </html>

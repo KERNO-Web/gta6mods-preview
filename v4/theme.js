@@ -92,37 +92,77 @@
     upd();
   }
 
-  /* ---------- поиск живёт в каталоге; значок в шапке довозит до него и ставит курсор ---------- */
-  const q = document.getElementById('q');
-  const findBtn = document.querySelector('.find-btn');
-  if (findBtn && q && page === 'index') {
-    findBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToEl(document.getElementById('catalog'), () => q.focus({ preventScroll: true }));
-    });
-  }
-  // пришли со страницы мода по значку поиска: курсор сразу в поле
-  if (q && location.hash === '#catalog' && sessionStorage.getItem('find') === '1') {
-    sessionStorage.removeItem('find');
-    setTimeout(() => q.focus({ preventScroll: true }), 300);
-  }
-  if (findBtn && page !== 'index') findBtn.addEventListener('click', () => { try { sessionStorage.setItem('find', '1'); } catch (e) {} });
+  /* поиск: кнопка «Поиск» в шапке открывает окно поиска по модам (dialogs.js) на любой странице */
+  window.gtaScrollTo = scrollToEl;
 
-  /* ---------- карточки ---------- */
+  /* ---------- карточки ----------
+     Обложка — копия картинки из репозитория автора (mods.js, pic). Логотип (fit) вписан целиком на ровный фон,
+     нет картинки — ровная заглушка с коротким названием. В подписи категория и звёзды GitHub: скачиваний и лайков пока нет. */
   const fmt = (n) => (n == null ? '' : n.toLocaleString('ru-RU'));
-  const src = (n) => `../img/${n}.jpg`;
   const ICO = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const STAR = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.17.76a.53.53 0 0 1 .29.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .29-.9l5.17-.76a2.12 2.12 0 0 0 1.6-1.16z"/></svg>';
+  const short = (m) => m.t.split(':')[0];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  window.gtaShort = short;
+  function cover(m) {
+    const p = window.modPic(m);
+    if (!p) return `<span class="card-pic card-blank ld" aria-hidden="true"><span>${short(m)}</span></span>`;
+    return `<img class="card-pic${m.fit ? ' fit' : ''}" src="${p}" alt="" width="1280" height="720" decoding="async">`;
+  }
   function card(slug) {
     const m = MODS[slug];
+    const st = m.src && m.src.stars;
     return `<a class="card" href="mod.html?m=${slug}" data-mod="${slug}">
-      <span class="card-fr"><img class="card-pic" src="${src(m.img)}" alt="" width="1280" height="720" decoding="async"></span>
+      <span class="card-fr">${cover(m)}</span>
       <h3>${m.t}</h3>
-      <div class="card-meta"><span>${m.c}</span><span class="n num">${m.d ? `<span>${ICO('dl')}<span class="sr">Скачиваний:</span>${fmt(m.d)}</span>` : ''}${m.l ? `<span>${ICO('heart')}<span class="sr">Лайков:</span>${fmt(m.l)}</span>` : ''}</span></div>
+      <div class="card-meta"><span>${m.c}</span><span class="n num">${st ? `<span>${STAR}<span class="sr">Звёзд на GitHub:</span>${fmt(st)}</span>` : ''}</span></div>
     </a>`;
   }
+  window.gtaCard = card;
   document.querySelectorAll('[data-cards]').forEach((box) => {
     box.innerHTML = box.dataset.cards.split(',').map((s) => card(s.trim())).join('');
   });
+  // число модов в подписи первого экрана — из данных
+  document.querySelectorAll('[data-count]').forEach((el) => { el.textContent = Object.keys(MODS).length; });
+
+  /* ---------- каталог: категории, сортировка и поиск по настоящему списку ----------
+     Категории и числа строятся из MOD_CATS и данных; пустых категорий нет. Сетка собирается заново при каждом выборе. */
+  const CATS = window.MOD_CATS || [];
+  const catLabel = Object.fromEntries(CATS);
+  const catsNav = document.querySelector('.cats');
+  if (catsNav) {
+    const n = (label) => Object.values(MODS).filter((m) => m.c === label).length;
+    const all = Object.keys(MODS).length;
+    catsNav.innerHTML = `<a class="cat" href="index.html#catalog" data-cat="all" aria-current="true"><span class="cat-t ink" data-text="Все">Все</span><span class="cat-n num">${all}</span></a>` +
+      CATS.filter(([, l]) => n(l)).map(([s, l]) => `<a class="cat" href="index.html?cat=${s}#catalog" data-cat="${s}"><span class="cat-t ink" data-text="${l}">${l.replace(/ (и|на|в) /g, ' $1&nbsp;')}</span><span class="cat-n num">${n(l)}</span></a>`).join('');
+  }
+  const catGrid = document.querySelector('.catalog .grid');
+  const cstate = { cat: 'all', sort: 'new', q: '' };
+  const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е');
+  window.gtaMatch = (m, slug, q) => {
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    const hay = norm([m.t, m.a, m.c, m.src && m.src.repo, slug].join(' '));
+    return words.every((w) => hay.includes(w));
+  };
+  function catalogList() {
+    let keys = Object.keys(MODS);
+    if (cstate.cat !== 'all') keys = keys.filter((k) => MODS[k].c === catLabel[cstate.cat]);
+    if (cstate.q) keys = keys.filter((k) => window.gtaMatch(MODS[k], k, cstate.q));
+    const at = (k) => (MODS[k].src && MODS[k].src.at) || '';
+    const stars = (k) => (MODS[k].src && MODS[k].src.stars) || 0;
+    return keys.sort((a, b) => (cstate.sort === 'stars' ? stars(b) - stars(a) || at(b).localeCompare(at(a)) : at(b).localeCompare(at(a)) || stars(b) - stars(a)));
+  }
+  function renderCatalog() {
+    if (!catGrid) return;
+    const keys = catalogList();
+    const h = document.getElementById('cat-t');
+    if (h) h.textContent = cstate.q ? `Поиск: ${cstate.q}` : cstate.cat === 'all' ? 'Все моды' : catLabel[cstate.cat];
+    catGrid.innerHTML = keys.length ? keys.map(card).join('')
+      : `<div class="empty"><p class="empty-h">Ничего не нашли${cstate.q ? ` по запросу «${esc(cstate.q)}»` : ''}</p><p class="empty-t">Проверьте написание или поищите по автору. Мода нет в каталоге? Пришлите ссылку, проверим и добавим.</p><div class="empty-act"><button class="btn-line" type="button" data-reset>Сбросить поиск</button><a class="btn-line" href="submit.html">Предложить мод</a></div></div>`;
+    catGrid.querySelectorAll('.card-pic').forEach((i) => { if (i.tagName === 'IMG') settle(i); });
+    const r = catGrid.querySelector('[data-reset]');
+    if (r) r.addEventListener('click', () => { const qi = document.getElementById('q'); if (qi) qi.value = ''; cstate.q = ''; history.replaceState(null, '', `index.html${cstate.cat !== 'all' ? `?cat=${cstate.cat}` : ''}#catalog`); window.gtaGridSwap(renderCatalog); });
+  }
   // кадр проявляется, когда загрузился, а не выскакивает построчно
   const settle = (img) => { if (img.complete && img.naturalWidth) img.classList.add('ld'); else img.addEventListener('load', () => img.classList.add('ld'), { once: true }); };
 
@@ -207,12 +247,15 @@
     el.classList.add('ink-split');
   });
 
-  /* ---------- сортировка и категории (макет: только состояние) ---------- */
+  /* ---------- сортировка и категории: меняют состояние и пересобирают сетку ---------- */
   const sortSel = document.getElementById('sort-sel');
   const sortBtns = [...document.querySelectorAll('.sort button')];
   sortBtns.forEach((b, i) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
     sortBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     if (sortSel) sortSel.selectedIndex = i;
+    cstate.sort = b.dataset.sort || 'new';
+    window.gtaGridSwap(renderCatalog);
   }));
   // телефон: сортировка списком — то же состояние, что у кнопок (и та же перестановка сетки)
   if (sortSel) sortSel.addEventListener('change', () => { const b = sortBtns[sortSel.selectedIndex]; if (b) b.click(); });
@@ -253,17 +296,39 @@
   const pickCat = (a) => {
     a.parentElement.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current'));
     a.setAttribute('aria-current', 'true');
-    const h = document.getElementById('cat-t');
-    if (h) h.textContent = a.dataset.cat === 'all' ? 'Все моды' : a.querySelector('.cat-t').textContent;
+    cstate.cat = a.dataset.cat;
   };
   document.querySelectorAll('.cats a').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
+    if (a.hasAttribute('aria-current') && !cstate.q) return;
     pickCat(a);
+    // категория сбрасывает поиск: иначе «Транспорт» с запросом из шапки легко даёт пустую сетку
+    cstate.q = ''; if (q) q.value = '';
     history.replaceState(null, '', a.getAttribute('href'));
+    window.gtaGridSwap(renderCatalog);
   }));
-  const catQ = new URLSearchParams(location.search).get('cat');
+  const qs0 = new URLSearchParams(location.search);
+  const catQ = qs0.get('cat');
   const catA = catQ && document.querySelector(`.cats a[data-cat="${CSS.escape(catQ)}"]`);
   if (catA) { pickCat(catA); catA.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  // поиск в колонке каталога фильтрует сетку на ходу; ?q= в адресе — «все результаты» из окна поиска
+  const q = document.getElementById('q');
+  if (q) {
+    if (qs0.get('q')) { q.value = qs0.get('q'); cstate.q = q.value.trim(); }
+    let qt = 0;
+    q.addEventListener('input', () => {
+      clearTimeout(qt);
+      qt = setTimeout(() => {
+        cstate.q = q.value.trim();
+        const u = new URLSearchParams(); if (cstate.cat !== 'all') u.set('cat', cstate.cat); if (cstate.q) u.set('q', cstate.q);
+        history.replaceState(null, '', `index.html${u.toString() ? `?${u}` : ''}#catalog`);
+        renderCatalog();
+      }, 120);
+    });
+    const f = document.getElementById('find');
+    if (f) f.addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
+  }
+  if (catGrid) renderCatalog();
 
   /* переход карточка → мод и сборка шапки мода — в vt.js (грузится в <head>) */
 
@@ -281,7 +346,7 @@
     const repo = `https://github.com/${s.repo}`;
     const rel = s.tag ? `${repo}/releases/tag/${s.tag}` : repo;
     const ext = ' target="_blank" rel="noopener"';
-    const ver = s.tag ? s.tag.replace(/^v/, '').replace(/-/g, ' ') : '';
+    const ver = m.v || (s.tag ? s.tag.replace(/^v/, '').replace(/-/g, ' ') : '');
 
     // паспорт
     const pass = document.querySelector('.pass');
@@ -297,8 +362,10 @@
     pass.querySelector('dl').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     // файл релиза сайт сам скачивает и прогоняет через антивирусы (решение Сергея 11.12): блок «угроз не нашли» про файл релиза
     const av = pass.querySelector('.av');
+    // ссылка на отчёт VirusTotal — только когда известен отпечаток файла (sha256 даёт сканер); без него ссылки нет
     if (av) {
-      av.querySelector('.av-m').innerHTML = `Антивирус проверил файл ${ver ? `релиза ${ver}` : 'из репозитория'}. <a href="#">Отчёт VirusTotal</a>&nbsp;· <a href="check.html">Проверить свой файл</a>`;
+      const vt = s.sha256 ? `<a href="https://www.virustotal.com/gui/file/${s.sha256}"${ext}>Отчёт VirusTotal</a>&nbsp;· ` : '';
+      av.querySelector('.av-m').innerHTML = `Антивирус проверил файл ${ver ? `релиза ${ver}` : 'из репозитория'}. ${vt}<a href="check.html">Проверить свой файл</a>`;
     }
     const pill = pass.querySelector('.pill');
     pill.innerHTML = `${ICO('dl')}Скачать с ${host}`;
@@ -310,7 +377,8 @@
     if (!s.claimed) {
       const line = document.createElement('p');
       line.className = 'pass-low';
-      line.innerHTML = '<a href="#">Вы автор? Заберите мод</a>&nbsp;· ';
+      // аккаунтов пока нет: автор забирает мод через ту же заявку, ссылка и «я автор» уже заполнены
+      line.innerHTML = `<a href="submit.html?claim=${encodeURIComponent(new URLSearchParams(location.search).get('m') || '')}">Вы автор? Заберите мод</a>&nbsp;· `;
       rep.replaceWith(line);
       line.append(rep);
     }
@@ -375,17 +443,22 @@
       const all = document.querySelector('[data-f-cat-link]');
       if (all) { all.textContent = 'Весь каталог'; all.removeAttribute('data-f-cat-link'); all.href = 'index.html#catalog'; }
     }
-    const slug = MODS[qs.get('m')] ? qs.get('m') : 'leonida-clear-air';
+    const slug = MODS[qs.get('m')] ? qs.get('m') : 'vise';
     const m = MODS[slug];
     const set = (f, v) => document.querySelectorAll(`.m-body [data-f="${f}"]`).forEach((el) => (el.textContent = v));
-    set('author', m.a); set('size', m.size); set('ver', m.v); set('dl', fmt(m.d));
-    document.querySelectorAll('.ba-box img').forEach((el) => (el.src = src(m.img)));
-    if (m.src) sourceMod(m);
+    set('author', m.a); set('ver', m.v || '');
+    // жалоба на этот мод: окно жалобы откроется с уже выбранным модом (dialogs.js)
+    document.querySelectorAll('.pass .report').forEach((a) => { a.dataset.complaint = slug; a.href = '#complaint'; });
+    if (m.src && !nf) sourceMod(m);
+    // до/после — только у модов с парой кадров (поле ba); у настоящих модов её пока нет
+    const ba = document.getElementById('ba');
+    if (ba && (qs.get('ba') === '0' || !m.ba)) ba.remove();
     // цвет полосы до/после — средний тон кадра мода, притушенный до тёмной ступени (день чуть светлее ночи)
     const band = document.querySelector('.ba-band');
     if (band) {
+      document.querySelectorAll('.ba-box img').forEach((el) => (el.src = window.modPic(m)));
       const im = new Image();
-      im.src = src(m.img);
+      im.src = window.modPic(m);
       im.decode().then(() => {
         const c = document.createElement('canvas'); c.width = 32; c.height = 18;
         const x = c.getContext('2d', { willReadFrequently: true });
@@ -411,8 +484,6 @@
     const catHref = `index.html${CAT[m.c] ? `?cat=${CAT[m.c]}` : ''}#catalog`;
     document.querySelectorAll('[data-f="cat"], [data-f-cat-link]').forEach((el) => (el.href = catHref));
     document.title = `${m.t} — gta6mods`;
-    const ba = document.getElementById('ba');
-    if (ba && (qs.get('ba') === '0' || !m.ba)) ba.remove();
     const sim = document.querySelector('[data-similar]');
     if (sim) {
       const keys = Object.keys(MODS).filter((k) => k !== slug);
@@ -548,19 +619,13 @@
         { duration: 480, delay: ri * 60 + (STEP[i] ?? 140) / 2, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' })));
     }, 160);
   };
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('.sort button, .cats a');
-    if (!el || el.matches('[aria-current], [aria-pressed="true"]')) return;
-    window.gtaGridSwap();
-  }, true);
-
-  /* ---------- лайк (макет) ---------- */
+  /* ---------- лайк (макет): числа лайков пока нет, кнопка только отмечает ---------- */
   document.querySelectorAll('.btn-like').forEach((b) => b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') === 'true';
     b.setAttribute('aria-pressed', String(!on));
     const n = b.querySelector('[data-f="likes"]');
-    const v = parseInt(n.textContent.replace(/\D/g, ''), 10) + (on ? -1 : 1);
-    n.textContent = fmt(v);
+    const v = parseInt(n.textContent.replace(/\D/g, ''), 10);
+    if (!Number.isNaN(v)) n.textContent = fmt(v + (on ? -1 : 1));
   }));
 
   /* ---------- подвал: правила лесенкой, кадр из фона темы, буквы gta6mods волной (CSS, раздел 4 «движение»).
