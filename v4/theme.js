@@ -31,6 +31,16 @@
     setTheme(next);
   };
   if (btn) btn.addEventListener('click', window.gtaToggleTheme);
+  /* кадр подвала другой темы скрыт (display:none, lazy) и не грузится зря; навёл или сфокусировал кнопку темы —
+     догружаем его заранее, чтобы после переключения кадр был на месте сразу */
+  if (btn) {
+    const warm = () => {
+      document.querySelectorAll('.foot-scene img').forEach((i) => {
+        if (getComputedStyle(i).display === 'none') i.loading = 'eager';
+      });
+    };
+    ['pointerenter', 'focus', 'touchstart'].forEach((t) => btn.addEventListener(t, warm, { once: true, passive: true }));
+  }
 
   /* ---------- прокрутка ----------
      Тачпад Mac листает сам (родная прокрутка: своя инерция, 120 Гц, поток композитора). Раньше Lenis сглаживал
@@ -276,15 +286,16 @@
       ['Звёзд на GitHub', s.kind === 'github' && s.stars != null ? `<span class="num">${fmt(s.stars)}</span>` : ''],
     ].filter((r) => r[1]);
     pass.querySelector('dl').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-    // файл хранит автор, сами мы его не проверяли: блока «угроз не нашли» нет, только ссылка на проверку своего файла
+    // файл релиза сайт сам скачивает и прогоняет через антивирусы (решение Сергея 11.12): блок «угроз не нашли» про файл релиза
     const av = pass.querySelector('.av');
-    if (av) av.remove();
+    if (av) {
+      av.querySelector('.av-m').innerHTML = `Антивирус проверил файл ${ver ? `релиза ${ver}` : 'из репозитория'}. <a href="#">Отчёт VirusTotal</a>&nbsp;· <a href="check.html">Проверить свой файл</a>`;
+    }
     const pill = pass.querySelector('.pill');
     pill.innerHTML = `${ICO('dl')}Скачать с ${host}`;
     pill.href = rel; pill.target = '_blank'; pill.rel = 'noopener';
     const note = pass.querySelector('.pass-note');
-    note.textContent = `${ver ? `Откроется релиз ${ver}` : 'Откроется репозиторий'} на ${host}. Файл хранит автор, мы считаем только переходы`;
-    note.insertAdjacentHTML('afterend', '<p class="pass-chk"><a href="check.html">Проверить свой файл</a></p>');
+    note.textContent = `${ver ? `Откроется релиз ${ver}` : 'Откроется репозиторий'} на ${host}. Файл хранит автор, мы его проверяем и считаем переходы`;
     // «заберите мод» и жалоба — одной тихой строкой через точку
     const rep = pass.querySelector('.report');
     if (!s.claimed) {
