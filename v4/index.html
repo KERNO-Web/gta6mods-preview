@@ -61,6 +61,18 @@
     </div>
   </section>
 
+  <!-- Кадр игры на всю ширину окна между модами недели и каталогом (Б1). На кадре нет текста, подпись «мод, автор» под ним.
+       Один кадр в обеих темах (пляж Оушен-Бич): его нет ни в моде недели, ни в каталоге. Кадр подвала другой.
+       Хуки для моушна (переход-маска при прокрутке): .still, .still-pic img[data-i], .still-cap > span[data-i]. -->
+  <figure class="still" aria-label="Кадр из мода">
+    <div class="still-pic">
+      <img data-i="0" src="../img/vc-night-2.jpg" alt="" width="1280" height="720" loading="lazy" style="--pos: 50% 55%">
+    </div>
+    <figcaption class="still-cap">
+      <span data-i="0"><a href="mod.html?m=squalo-wake">Пляж Оушен-Бич: толпа и&nbsp;спасатели днём</a><span>saltline</span></span>
+    </figcaption>
+  </figure>
+
   <!-- 2. Каталог сразу под модами недели. Одна сетка из 4 равных колонок (зазор 32, поля 32/16, как у первого экрана):
        колонка 1 — поиск и категории (ширина ровно одной карточки), колонки 2–4 — сортировка, сетка и «Показать ещё».
        Две левые линии на весь раздел: край страницы и край сетки. -->
@@ -112,26 +124,36 @@
 
 </main>
 
-<!-- 4. Подвал -->
+<!-- Подвал-сцена (по мотиву TerraFirma): подвал лежит на настоящем кадре игры, кадр поднимается из тёмного.
+     Сверху обращение к авторам: метка, фраза и «Предложить свой мод» справа, под ними три правила публикации строкой через точку.
+     Ниже открытый кадр, на тёмной земле название сайта. Внизу навигация и документы, под ними юридика.
+     Одинаковый на всех страницах, кроме кадра (на mod.html другой). Хуки для моушна: .foot-scene, .foot-scene img, .foot-word. -->
 <footer class="foot">
+  <div class="foot-scene" aria-hidden="true"><img src="../img/vc-day-2.jpg" alt="" width="1280" height="720" loading="lazy"></div>
   <div class="foot-in">
-    <div>
-      <a class="mark" href="index.html">gta<b>6</b>mods</a>
-      <p>Фанатский сайт модов GTA VI. Не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск.</p>
+    <div class="foot-cta">
+      <p class="foot-label">Для авторов</p>
+      <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
+      <a class="pill" href="#">Предложить свой мод</a>
+      <ul class="rules" aria-label="Как мы публикуем моды">
+        <li>Только с&nbsp;согласия автора</li>
+        <li><a href="check.html">Каждый файл проверен</a></li>
+        <li><a href="#">Жалобу разбираем за&nbsp;48&nbsp;часов</a></li>
+      </ul>
     </div>
-    <ul>
-      <li><a href="#">Предложить мод</a></li>
-      <li><a href="#">Как поставить моды</a></li>
-      <li><a href="check.html">Проверить файл</a></li>
-      <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
-    </ul>
-    <ul>
-      <li><a href="#">Пользовательское соглашение</a></li>
-      <li><a href="#">Пожаловаться, DMCA</a></li>
-      <li><a href="#">English version</a></li>
-    </ul>
+    <p class="foot-word" aria-hidden="true">gta<b>6</b>mods</p>
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Ссылки сайта">
+        <a href="#">Как поставить моды</a>
+        <a href="#">English version</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Документы">
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">DMCA</a>
+      </nav>
+    </div>
+    <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
   </div>
-  <div class="foot-low"><span>© 2026 gta6mods</span></div>
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>

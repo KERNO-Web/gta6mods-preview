@@ -49,37 +49,42 @@
     <div class="next">
       <div>
         <h2>Узнать о&nbsp;выходе</h2>
-        <p>Когда Rockstar объявит дату и&nbsp;когда появятся первые моды, напишем в&nbsp;канале.</p>
-        <a class="pill" href="https://t.me/" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Открыть канал</a>
-      </div>
-      <div>
-        <h2>Предложить мод</h2>
-        <p>Готовите мод к&nbsp;релизу? Пришлите ссылку, и&nbsp;мы добавим его в&nbsp;каталог, когда игра выйдет на&nbsp;ПК.</p>
-        <a class="btn-line" href="#">Предложить мод</a>
+        <p>Когда Rockstar объявит дату и&nbsp;когда появятся первые моды, обновим эту страницу.</p>
       </div>
     </div>
   </section>
 </main>
 
+<!-- Подвал-сцена (по мотиву TerraFirma): подвал лежит на настоящем кадре игры, кадр поднимается из тёмного.
+     Сверху обращение к авторам: метка, фраза и «Предложить свой мод» справа, под ними три правила публикации строкой через точку.
+     Ниже открытый кадр, на тёмной земле название сайта. Внизу навигация и документы, под ними юридика.
+     Одинаковый на всех страницах, кроме кадра (на mod.html другой). Хуки для моушна: .foot-scene, .foot-scene img, .foot-word. -->
 <footer class="foot">
+  <div class="foot-scene" aria-hidden="true"><img src="../img/vc-day-2.jpg" alt="" width="1280" height="720" loading="lazy"></div>
   <div class="foot-in">
-    <div>
-      <a class="mark" href="index.html">gta<b>6</b>mods</a>
-      <p>Фанатский сайт модов GTA VI. Не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск.</p>
+    <div class="foot-cta">
+      <p class="foot-label">Для авторов</p>
+      <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
+      <a class="pill" href="#">Предложить свой мод</a>
+      <ul class="rules" aria-label="Как мы публикуем моды">
+        <li>Только с&nbsp;согласия автора</li>
+        <li><a href="check.html">Каждый файл проверен</a></li>
+        <li><a href="#">Жалобу разбираем за&nbsp;48&nbsp;часов</a></li>
+      </ul>
     </div>
-    <ul>
-      <li><a href="#">Предложить мод</a></li>
-      <li><a href="#">Как поставить моды</a></li>
-      <li><a href="check.html">Проверить файл</a></li>
-      <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
-    </ul>
-    <ul>
-      <li><a href="#">Пользовательское соглашение</a></li>
-      <li><a href="#">Пожаловаться, DMCA</a></li>
-      <li><a href="#">English version</a></li>
-    </ul>
+    <p class="foot-word" aria-hidden="true">gta<b>6</b>mods</p>
+    <div class="foot-row">
+      <nav class="foot-nav" aria-label="Ссылки сайта">
+        <a href="#">Как поставить моды</a>
+        <a href="#">English version</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Документы">
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">DMCA</a>
+      </nav>
+    </div>
+    <div class="foot-low"><span class="num">© 2026 gta6mods</span><span>Фанатский сайт, не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск</span></div>
   </div>
-  <div class="foot-low"><span>© 2026 gta6mods</span></div>
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>
