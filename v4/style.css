@@ -278,38 +278,50 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 
 /* ---------- подвал-сцена (мотив TerraFirma) ---------- */
 /* Подвал на кадре игры в обеих темах (главная, soon, check: вывеска Vice City на закате; mod.html: тропы Калаги,
-   потому что вывеска там уже в скриншотах). Кадр 16:9 от верха подвала, чуть приподнят: верх тёмный, вывеска открыта
-   посередине и остаётся фоном, низ уходит в тёмный фон.
-   Порядок чтения: метка, фраза с кнопкой справа (на линии --edge), строка трёх правил — это главное. Ниже кадр,
-   на тёмной земле название сайта (около 2/3 ширины полей, как знак TerraFirma), строка навигации и документов, юридика.
+   потому что вывеска там уже в скриншотах). Круг 3: один взгляд сверху вниз.
+   Порядок чтения: заголовок и под ним крупная розовая кнопка (левые 2 колонки) → три правила справа: крупное начало
+   и пояснение в строку, у двух есть действие-кнопка → вывеска → gta6mods на всю ширину → ссылки, юридика.
+   Кадр привязан не к верху подвала, а к слову (.foot-stage): вывеска всегда стоит прямо над названием и под ним,
+   сколько бы места ни занял верх. Розовый только у кнопки и у «6».
+   Хуки для моушна: .foot-scene (кадр поднимается из темноты), .foot-scene img (параллакс против слова),
+   .foot-word .ch[--i] (буквы по одной), .foot-go (отклик кнопки на курсор). Сами анимации — этап motion-designer.
    Токены переопределены на ночные: фокус и розовая кнопка одинаковы в обеих темах. */
 .foot { --cols: 4; --text: #F6F1EA; --text-2: #A9A6C0; --line: rgba(255, 246, 236, .24); --mark: #FFB2C6;
   --pill: #FFB2C6; --pill-text: #0C0D1B; --pill-hover: #FFC7D6; --word: .318;
   position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; background: #0C0D1B; color: var(--on-photo); }
-.foot-scene { position: absolute; top: -12cqi; left: 0; right: 0; z-index: -1; aspect-ratio: 16 / 9; }
+.foot-in { padding: var(--s9) var(--edge) 0; }
+.foot-cta { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); align-items: start; }
+.foot-label { grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--s4); font: 500 var(--t-s)/1.3 var(--f-text); color: var(--on-photo); }
+.foot-h { grid-column: 1 / span 2; grid-row: 2; margin: 0; font: 500 var(--t-hero)/.92 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #FFF3DC; text-wrap: balance; text-box: trim-both cap alphabetic; }
+/* главное действие подвала: крупнее обычной таблетки и сразу под заголовком */
+.foot-go { grid-column: 1 / span 2; grid-row: 3; justify-self: start; margin-top: var(--s6); height: 64px; padding: 0 var(--s6); font-size: var(--t-lead); }
+/* три правила — список справа: начало шрифтом заголовков, пояснение одной строкой, действие тихой обводкой */
+.rules { grid-column: 3 / -1; grid-row: 2 / span 2; list-style: none; margin: 0; padding: 0; }
+.rules li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s5); row-gap: var(--s2); align-items: center; padding: var(--s4) 0; }
+.rules li:first-child { padding-top: 0; }
+.rules li + li { border-top: 1px solid var(--line); }
+.rule-h { grid-column: 1; grid-row: 1; font: 500 var(--t-h3)/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #FFF3DC; }
+.rule-t { grid-column: 1 / -1; grid-row: 2; font: 400 var(--t-body)/1.4 var(--f-text); color: var(--on-photo-2); }
+.foot-act { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--s4); border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 236, .55); font: 500 var(--t-s)/1 var(--f-text); color: var(--on-photo); white-space: nowrap;
+  transition: background-color var(--d-ui) var(--ease), box-shadow var(--d-ui) var(--ease); }
+.foot-act:hover { background: rgba(255, 246, 236, .14); box-shadow: inset 0 0 0 1px var(--on-photo); }
+.foot-act:active { transform: scale(.97); }
+/* сцена: окно вывески над словом; кадр 16:9 на всю ширину подвала, низ уходит в тёмную землю под словом */
+.foot-stage { position: relative; padding-top: var(--stage, 12cqi); }
+.foot-scene { position: absolute; left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge)); bottom: var(--scene-b, 9cqi); z-index: -1; aspect-ratio: 16 / 9; }
 .foot-scene img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fpos, 50% 50%); }
 .foot-scene::after { content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, #0C0D1B 8%, rgba(12, 13, 27, .78) 26%, rgba(12, 13, 27, .34) 44%, rgba(12, 13, 27, .12) 60%, rgba(12, 13, 27, .45) 80%, #0C0D1B 100%); }
-.foot-in { min-height: calc(56.25cqi + 250px); padding: var(--s10) var(--edge) 0; display: flex; flex-direction: column; }
-.foot-cta { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); align-items: end; }
-.foot-label { grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--s4); font: 500 var(--t-s)/1.3 var(--f-text); color: var(--on-photo); }
-.foot-h { grid-column: 1 / -2; grid-row: 2; margin: 0; font: 500 var(--t-hero)/.92 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #FFF3DC; text-wrap: balance; text-box: trim-both cap alphabetic; }
-.foot-cta .pill { grid-column: -2 / -1; grid-row: 2; justify-self: end; }
-/* три правила публикации — строка-девиз под призывом (место девиза TerraFirma), через точку; две ведут на проверку и жалобу */
-.rules { grid-column: 1 / -1; grid-row: 3; list-style: none; margin: var(--s6) 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline;
-  font: 500 var(--t-body)/1.5 var(--f-text); color: var(--on-photo); }
-.rules li + li::before { content: '·'; padding: 0 var(--s3); color: var(--on-photo-2); }
-.rules a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 246, 236, .45); text-decoration-thickness: from-font; text-underline-offset: 3px; transition: text-decoration-color var(--d-ui) var(--ease); }
-.rules a:hover { text-decoration-color: currentColor; }
-/* название сайта: закрывает страницу, но не спорит с фразой. Размер от ширины подвала (cqi), «6» розовая, как в шапке.
-   Низ обрезан по выносному элементу (хвост «g»), поэтому зазор до строки ссылок честный. */
-.foot-word { margin: auto 0 0; padding-top: var(--s9); font: 800 calc((100cqi - 2 * var(--edge)) * var(--word))/1 var(--f-display); letter-spacing: -.005em; color: #FFF3DC; white-space: nowrap; text-box: trim-both cap text; margin-bottom: -.08em; }
+  background: linear-gradient(to bottom, #0C0D1B 8%, rgba(12, 13, 27, .8) 26%, rgba(12, 13, 27, .5) 38%, rgba(12, 13, 27, .14) 54%, rgba(12, 13, 27, .12) 64%, rgba(12, 13, 27, .5) 82%, #0C0D1B 100%); }
+/* название сайта: закрывает страницу. Размер от ширины подвала (cqi), «6» розовая, как в шапке. Буквы в .ch под выезд. */
+.foot-word { margin: 0; font: 800 calc((100cqi - 2 * var(--edge)) * var(--word))/1 var(--f-display); letter-spacing: -.005em; color: #FFF3DC; white-space: nowrap; text-box: trim-both cap text; margin-bottom: -.12em; }
+.foot-word .ch { display: inline-block; }
 .foot-word b { font-weight: 800; color: var(--mark); }
 .foot-row { margin-top: var(--s6); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3) var(--s6); font-size: var(--t-s); }
 .foot-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .foot-nav a { color: var(--on-photo); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--d-ui) var(--ease); }
 .foot-nav a:hover { text-decoration-color: currentColor; }
-.foot-low { margin-top: var(--s5); padding: var(--s5) 0 var(--s6); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s4); font-size: var(--t-s); color: var(--on-photo-2); }
+.foot-low { margin-top: var(--s4); padding: var(--s4) 0 var(--s5); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s4); font-size: var(--t-s); color: var(--on-photo-2); }
 
 /* =========================== страница мода =========================== */
 .m-hero { position: relative; height: 72svh; min-height: 560px; overflow: clip; color: var(--on-photo); background: #0C0D1B; }
@@ -684,17 +696,19 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   /* кадр: 4:3, подпись под ним */
   .still { margin-top: var(--s8); }
   .still-pic { height: auto; aspect-ratio: 4 / 3; }
-  /* подвал на телефоне: та же сцена стопкой — метка, заголовок, кнопка, правила; открытый кадр; название на всю ширину; ссылки, юридика */
+  /* подвал на телефоне: та же сцена стопкой — метка, заголовок, кнопка на всю ширину, правила; вывеска; название на всю ширину; ссылки, юридика */
   .foot { --cols: 1; --word: .318; }
-  .foot-scene { top: 0; aspect-ratio: auto; height: 640px; }
-  .foot-scene img { --fpos: 58% 50%; }
-  .foot-in { min-height: 0; padding-top: var(--s10); }
-  .foot-cta { display: flex; flex-direction: column; align-items: flex-start; }
+  .foot-in { padding-top: var(--s9); }
+  .foot-cta { display: flex; flex-direction: column; align-items: stretch; }
   .foot-h { font-size: 2.75rem; }
-  .foot-cta .pill { margin-top: var(--s5); }
-  .rules { flex-direction: column; margin-top: var(--s5); }
-  .rules li + li::before { content: none; }
-  .foot-word { padding-top: 240px; }
+  .foot-go { margin-top: var(--s5); justify-content: center; height: 56px; font-size: var(--t-body); }
+  .rules { margin-top: var(--s7); }
+  .rules li { grid-template-columns: minmax(0, 1fr); }
+  .rule-t, .foot-act { grid-row: auto; }
+  .foot-act { grid-column: 1; justify-self: start; margin-top: var(--s1); }
+  .foot-stage { --stage: 52cqi; --scene-b: 4cqi; }
+  .foot-scene { aspect-ratio: 4 / 5; }
+  .foot-scene img { --fpos: 58% 50%; }
   .foot-row { flex-direction: column; align-items: flex-start; gap: var(--s3); }
   .foot-nav { gap: var(--s3) var(--s5); font-size: var(--t-body); }
   .foot-low { flex-direction: column; gap: var(--s1); }
@@ -743,13 +757,10 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .cat-main .grid, .more { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
+  /* подвал: заголовок в строку, кнопка под ним, правила ниже на всю ширину */
   .foot-h { grid-column: 1 / -1; }
-  .rules { grid-column: 1 / -2; }
-  .foot-cta .pill { grid-row: 3; align-self: end; }
-  .foot-in { min-height: calc(56.25cqi + 230px); }
-  .foot-scene { top: -9cqi; }
-  .rules { flex-direction: column; gap: var(--s1); }
-  .rules li + li::before { content: none; }
+  .foot-go { grid-column: 1 / -1; }
+  .rules { grid-column: 1 / -1; grid-row: 4; margin-top: var(--s8); }
   .catalog, .m-body, .m-sec, .m-ba, .foot { --cols: 3; }
   .m-sec .grid.sim > :nth-child(n+4) { display: none; }
   .cat-main .grid, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
