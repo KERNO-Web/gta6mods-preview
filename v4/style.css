@@ -115,7 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .top.solid { background: var(--bg); color: var(--text); box-shadow: 0 1px 0 var(--line); }
 .mark { font: 800 1.875rem/1 var(--f-display); letter-spacing: .01em; }
-.mark b { font-weight: 800; color: var(--mark); }
+.mark b { font-weight: 800; color: var(--mark); margin: 0 .06em; } /* VI заглавными с тонким зазором: «gta VI mods» */
 .top .tool { display: inline-flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 var(--s2); border-radius: var(--r-ctl); font-size: var(--t-s); font-weight: 500; transition: opacity 160ms var(--ease); }
 .top .tool:hover { opacity: .72; }
 .lang { display: inline-flex; gap: var(--s2); font-size: var(--t-s); font-weight: 500; }
@@ -294,7 +294,7 @@ html[data-theme='night'] .foot { --fs: 12, 13, 27; --ink-rgb: 255, 246, 236; --i
    Фон подвала днём сверху светлый (фон страницы), чтобы кадр при входе проявлялся из дня, а не из тёмного. */
 html[data-theme='day'] .foot { --fs: 7, 19, 24; --ink-rgb: 255, 246, 236; --ink-h: #FFF3DC; --ink-2: rgba(255, 246, 236, .84);
   background: linear-gradient(to bottom, #F1E6DC 0 24%, rgb(var(--fs)) 52%); }
-.foot { --cols: 4; --word: .3; --word-c: #FFF3DC; --box: 66cqi; --line: rgba(var(--ink-rgb), .22);
+.foot { --cols: 4; --word: .293; /* .293, а не .3: VI заглавными шире на 2 %, слово по-прежнему ровно в поле */ --word-c: #FFF3DC; --box: 66cqi; --line: rgba(var(--ink-rgb), .22);
   position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; background: rgb(var(--fs)); color: rgb(var(--ink-rgb)); }
 /* .foot-in и .foot-stage без position: слои кадра считают коробку от .foot, а слово и текст встают между ними по z-index */
 .foot-in { padding: var(--s9) var(--edge) 0; }
@@ -333,6 +333,7 @@ html[data-theme='day'] .foot-cut::after { background: linear-gradient(to bottom,
 .foot-word { position: relative; z-index: 1; margin: 0; font: 800 calc((100cqi - 2 * var(--edge)) * var(--word))/1 var(--f-display); letter-spacing: -.005em; color: var(--word-c); white-space: nowrap; text-box: trim-both cap alphabetic; }
 .foot-word .ch { display: inline-block; }
 .foot-word b { font-weight: 800; color: var(--mark); }
+.foot-word b:nth-child(4) { margin-left: .035em; } .foot-word b:nth-child(5) { margin-right: .035em; } /* зазор вокруг VI, как в шапке */
 .foot-row { margin-top: var(--s6); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3) var(--s6); font-size: var(--t-s); }
 .foot-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .foot-nav a { color: rgb(var(--ink-rgb)); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--d-ui) var(--ease); }
@@ -771,7 +772,7 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .still { margin-top: var(--s8); }
   .still-pic { height: auto; aspect-ratio: 4 / 3; }
   /* подвал на телефоне: тот же постер стопкой — gtavimods на всю ширину в небе за крышами; метка, заголовок, кнопка на всю ширину, правила; ссылки, юридика */
-  .foot { --cols: 1; --word: .3; }
+  .foot { --cols: 1; --word: .293; }
   .foot-in { padding-top: var(--s7); }
   .foot-cta { display: flex; flex-direction: column; align-items: stretch; }
   .foot-h { font-size: 2.75rem; }
