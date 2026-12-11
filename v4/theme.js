@@ -107,7 +107,7 @@
   // кадр проявляется, когда загрузился, а не выскакивает построчно
   const settle = (img) => { if (img.complete && img.naturalWidth) img.classList.add('ld'); else img.addEventListener('load', () => img.classList.add('ld'), { once: true }); };
 
-  const CAT = { 'Транспорт': 'transport', 'Персонажи и одежда': 'characters', 'Скрипты и геймплей': 'scripts', 'Оружие': 'weapons', 'Исправления и производительность': 'fixes', 'Графика и ReShade': 'graphics', 'Карты и интерьеры': 'maps', 'Инструменты': 'tools' };
+  const CAT = { 'Транспорт': 'transport', 'Персонажи и одежда': 'characters', 'Скрипты и геймплей': 'scripts', 'Оружие': 'weapons', 'Исправления': 'fixes', 'Графика и ReShade': 'graphics', 'Карты и интерьеры': 'maps', 'Инструменты': 'tools' };
 
   /* телефон: строка категорий прокручивается внутри полей, правый край гаснет, пока есть что листать */
   const catsRow = document.querySelector('.cats');
@@ -285,7 +285,7 @@
     if (sim) {
       const keys = Object.keys(MODS).filter((k) => k !== slug);
       const same = keys.filter((k) => MODS[k].c === m.c);
-      sim.innerHTML = same.concat(keys.filter((k) => MODS[k].c !== m.c)).slice(0, 3).map(card).join('');
+      sim.innerHTML = same.concat(keys.filter((k) => MODS[k].c !== m.c)).slice(0, 5).map(card).join('');
     }
     let swapN = 0;
     document.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener('click', () => {

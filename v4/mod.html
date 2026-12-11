@@ -2,6 +2,7 @@
 <html lang="ru" data-theme="night">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мод — gta6mods</title>
 <script>(function(){var d=document.documentElement,t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=7&&h<19?'day':'night'}d.dataset.theme=t})()</script>
@@ -59,9 +60,11 @@
 
   <div class="m-body" id="m-body">
     <div class="m-text">
+      <div class="m-what">
       <h2 class="display">Что меняет</h2>
       <p>Дальние районы видно до&nbsp;горизонта, тени в&nbsp;полдень не&nbsp;проваливаются в&nbsp;чёрный.</p>
       <p>Работает с&nbsp;любым временем суток и&nbsp;погодой. На&nbsp;FPS почти не&nbsp;влияет: на&nbsp;RTX 3060 в&nbsp;1440p минус 2-3 кадра. Совместим с&nbsp;модами транспорта и&nbsp;одежды, с&nbsp;другими пресетами ReShade не&nbsp;ставить.</p>
+      </div>
 
       <section class="m-gal" aria-labelledby="gal-t">
         <h2 class="display" id="gal-t">Скриншоты</h2>
@@ -79,7 +82,7 @@
         <h2 class="display" id="how-t">Как поставить</h2>
         <ol class="steps">
           <li><span>Скачайте архив и&nbsp;распакуйте его в&nbsp;любую папку.</span></li>
-          <li><span>Установите ReShade 6.3 или новее, при установке выберите файл игры <code>GTA6.exe</code>.</span></li>
+          <li><span>Установите ReShade 6.3 или новее, при установке выберите файл игры&nbsp;<code>GTA6.exe</code>.</span></li>
           <li><span>Скопируйте <code>LeonidaClearAir.ini</code> в&nbsp;папку игры, рядом с&nbsp;<code>GTA6.exe</code>.</span></li>
           <li><span>Запустите игру, нажмите Home и&nbsp;выберите пресет Leonida Clear Air.</span></li>
         </ol>
@@ -96,10 +99,12 @@
         <div><dt>VirusTotal</dt><dd class="num"><a href="#">0 из 72, отчёт</a></dd></div>
       </dl>
       <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
-      <p class="pass-note">Файл с сайта автора, без установщиков и рекламы</p>
+      <p class="pass-note">Файл с&nbsp;сайта автора, без установщиков и&nbsp;рекламы</p>
       <a class="report" href="#">Пожаловаться на мод</a>
     </aside>
   </div>
+  <script>/* текст «Что меняет» — свой у каждого мода; скриншотов и шагов нет — блоков нет (страница полная и без них) */
+  (function(){var m=MODS[new URLSearchParams(location.search).get('m')];if(!m||!m.w)return;var w=document.querySelector('.m-what');w.querySelectorAll('p').forEach(function(p){p.remove()});var p=document.createElement('p');p.textContent=m.w;w.appendChild(p);document.querySelectorAll('.m-gal, .how').forEach(function(e){e.remove()})})();</script>
 
   <!-- до и после: тот же приём, что пьедестал на главной — кадр вылезает за верх полосы цвета этого мода.
        Цвет полосы считает скрипт по кадру мода (на сайте — сервер вместе с обложкой) -->
