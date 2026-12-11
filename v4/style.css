@@ -200,7 +200,7 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 /* Сетка раздела: 4 равные колонки с зазором 32 (тот же зазор, что у вкладок мод недели) в полях --edge.
    Колонка 1 — поиск и категории, ровно ширины одной карточки; колонки 2–4 — сортировка, сетка, «Показать ещё».
    Левых линий две: край страницы (заголовок, поиск, категории) и край сетки (сортировка, карточки, кнопка). */
-.catalog { --cols: 4; padding: var(--s10) var(--edge) 0; }
+.catalog { --cols: 4; padding: var(--s10) var(--edge) var(--s11); }
 .cat-h { margin: 0 0 var(--s5); font-size: var(--t-h2); }
 /* строка поиска и сортировки прилипает под шапку: фон страницы, карточки уходят под неё */
 .cat-head { position: sticky; top: 72px; z-index: 5; display: flex; align-items: center; min-height: 48px; box-sizing: content-box;
@@ -263,16 +263,6 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 /* ---------- канал ---------- */
 /* Та же сетка, что у каталога: текст в колонке 1, кадр в колонках 2–4. Текст одной группой от верха кадра,
    высота кадра под высоту текста. Без плашки и градиента: кадр и текст на фоне страницы. */
-.rules { --cols: 4; padding: var(--s10) var(--edge); }
-.rules-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s6); align-items: start;
-  padding-top: var(--s6); border-top: 1px solid var(--line); }
-.rules-in > h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(2.25rem, 3vw, 2.75rem); text-wrap: balance; }
-.rule { min-width: 0; }
-.rule h3 { margin: 0; font: 600 var(--t-body)/1.4 var(--f-text); }
-.rule p { margin: var(--s2) 0 0; color: var(--text-2); font-size: var(--t-s); line-height: 1.55; text-wrap: pretty; }
-.rule .lnk { display: inline-block; margin-top: var(--s3); font-size: var(--t-s); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.rule .lnk:hover { text-decoration-color: currentColor; }
-.rules-act { grid-column: 1; grid-row: 2; }
 
 /* ---------- подвал: тот же кадр, что в первом экране ---------- */
 /* полоса воды с того же кадра: жёсткий край сверху, без растворения в фон; кадрирована по воде, а не по причалу */
@@ -280,7 +270,7 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 .foot-in { padding: var(--s9) var(--edge) var(--s8); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6); }
 .foot .mark b { color: #FFB2C6; }
 .foot p { margin: var(--s4) 0 0; max-width: 36ch; color: #A9A6C0; font-size: var(--t-s); }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: var(--t-s); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--s3); font-size: var(--t-s); }
 .foot li a { color: #D8D4E4; }
 .foot li a:hover { color: #FFF; text-decoration: underline; text-underline-offset: 3px; }
 .foot-low { margin: 0 var(--edge); padding: var(--s5) 0 var(--s7); border-top: 1px solid rgba(246, 241, 234, .12); display: flex; justify-content: space-between; font-size: var(--t-s); color: #A9A6C0; }
@@ -583,10 +573,6 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .ha-m { color: var(--text-2); }
 
   /* канал на телефоне: кадр, под ним текст на той же левой линии */
-  .rules { padding: var(--s8) var(--edge); }
-  .rules-in { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
-  .rules-in > h2, .rules-act { grid-column: 1; grid-row: auto; }
-  .rules-act .btn-line { width: 100%; justify-content: center; }
 
   /* панель каталога на телефоне — одна строка 48 px: поиск и сортировка списком. Липкая; при прокрутке вниз
      уходит под шапку, при прокрутке вверх возвращается (класс .tuck ставит theme.js) */
@@ -600,7 +586,7 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .sort { display: none; }
   .sort-sel { display: block; }
   /* категории на телефоне: строка с прокруткой над каталогом, выбранная залита цветом по буквам, как на ПК */
-  .catalog { padding-top: var(--s8); }
+  .catalog { padding-top: var(--s8); padding-bottom: var(--s9); }
   .cat-h { margin-bottom: var(--s4); }
   .cat-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0; row-gap: var(--s4); padding-top: 0; }
   .cats { grid-column: 1 / -1; grid-row: 2; margin-top: calc(-1 * var(--s4)); display: flex; gap: var(--s5); overflow-x: auto; scrollbar-width: none;
@@ -649,7 +635,7 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .thumbs { gap: var(--s2); }
 }
 @media (min-width: 1680px) {
-  .ha, .catalog, .rules, .m-body, .m-sec, .m-ba { --cols: 5; }
+  .ha, .catalog, .m-body, .m-sec, .m-ba { --cols: 5; }
   .ha-tabs { grid-column: 2 / span 3; }
   .m-sec .grid.sim > :nth-child(5) { display: grid; }
   /* текст, скриншоты и до/после — те же 3 колонки, что на 1440: на 4 колонках кадр 16:9 выше экрана */
@@ -657,13 +643,11 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .cat-main .grid, .more { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
-  .catalog, .rules, .m-body, .m-sec, .m-ba { --cols: 3; }
+  .catalog, .m-body, .m-sec, .m-ba { --cols: 3; }
   .m-sec .grid.sim > :nth-child(n+4) { display: none; }
   .cat-main .grid, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ha-bar { display: block; padding: 0 var(--s6) var(--s6); }
   .ha-h { padding: 0 0 var(--s4); }
   .ha-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ha-tabs li:last-child .ha-tab { padding-right: 0; }
-  .rules-in > h2 { grid-column: 1 / -1; grid-row: auto; }
-  .rules-act { grid-column: 1 / -1; grid-row: auto; }
 }

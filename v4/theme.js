@@ -375,7 +375,7 @@
   const STEP = [0, 50, 90, 120, 140];
   document.querySelectorAll('.card-pic').forEach(settle);
   if ('IntersectionObserver' in window && page === 'index') {
-    document.querySelectorAll('.catalog .card, .cats, .rules .rules-in').forEach((c) => c.setAttribute('data-rv', ''));
+    document.querySelectorAll('.catalog .card, .cats').forEach((c) => c.setAttribute('data-rv', ''));
     const io = new IntersectionObserver((entries) => {
       const rows = new Map();
       entries.forEach((e) => {
