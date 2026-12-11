@@ -23,6 +23,7 @@
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
   <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+  <symbol id="i-shield-ok" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 </svg>
 <div id="dusk" aria-hidden="true"></div>
@@ -96,8 +97,17 @@
         <div><dt>Версия игры</dt><dd class="num">1.0.2 и новее</dd></div>
         <div><dt>Обновлён</dt><dd class="num">4 декабря 2026</dd></div>
         <div><dt>Скачиваний</dt><dd class="num" data-f="dl">12 480</dd></div>
-        <div><dt>VirusTotal</dt><dd class="num"><a href="#">0 из 72, отчёт</a></dd></div>
       </dl>
+      <!-- проверка над кнопкой: отвечает «не вирус ли» до скачивания. Свой антивирус (ClamAV) при публикации,
+           VirusTotal — только ссылкой на публичный отчёт по хэшу: API для сайта с рекламой запрещён (docs/research/feature-facts.md).
+           Жёлтый вариант data-s="warn" — когда антивирус что-то нашёл и мод оставлен после ручной проверки. -->
+      <div class="av" data-s="ok">
+        <svg class="ico" aria-hidden="true"><use href="#i-shield-ok"/></svg>
+        <div>
+          <p class="av-h">Угроз не&nbsp;нашли</p>
+          <p class="av-m">Антивирус проверил архив 4&nbsp;декабря. <a href="#">Отчёт VirusTotal</a> · <a href="check.html">Проверить свой файл</a></p>
+        </div>
+      </div>
       <a class="pill" href="#"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать · <span class="num" data-f="size">48 МБ</span></a>
       <p class="pass-note">Файл с&nbsp;сайта автора, без установщиков и&nbsp;рекламы</p>
       <a class="report" href="#">Пожаловаться на мод</a>
@@ -140,6 +150,7 @@
     <ul>
       <li><a href="#">Предложить мод</a></li>
       <li><a href="#">Как поставить моды</a></li>
+      <li><a href="check.html">Проверить файл</a></li>
       <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
     </ul>
     <ul>
@@ -148,7 +159,7 @@
       <li><a href="#">English version</a></li>
     </ul>
   </div>
-  <div class="foot-low"><span>© 2026 gta6mods</span><span>Файлы проверяет VirusTotal</span></div>
+  <div class="foot-low"><span>© 2026 gta6mods</span><span>Каждый файл проверен антивирусом</span></div>
 </footer>
 <script src="lenis.min.js"></script>
 <script src="theme.js"></script>

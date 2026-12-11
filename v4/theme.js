@@ -216,6 +216,13 @@
       const tucked = catHead.classList.contains('tuck');
       const stuck = tucked || catHead.getBoundingClientRect().top <= stickTop + 1;
       catHead.classList.toggle('stuck', stuck);
+      // ПК: колонка категорий длиннее строки сортировки и отлипает раньше — строку уводим вверх вместе с ней,
+      // чтобы в конце каталога сортировка не висела одна под шапкой (critic-v4, п. 7)
+      const side = !narrow.matches && document.querySelector('.cat-side');
+      if (side) {
+        const d = Math.min(0, side.getBoundingClientRect().top - (parseFloat(getComputedStyle(side).top) || 0));
+        catHead.style.transform = d ? `translateY(${d}px)` : '';
+      } else catHead.style.transform = '';
       if (!narrow.matches || !stuck || catHead.contains(document.activeElement) || document.activeElement === qi) { catHead.classList.remove('tuck'); acc = 0; return; }
       acc = (Math.sign(dy) === Math.sign(acc) ? acc : 0) + dy;
       if (acc > 24) catHead.classList.add('tuck');
@@ -368,7 +375,7 @@
   const STEP = [0, 50, 90, 120, 140];
   document.querySelectorAll('.card-pic').forEach(settle);
   if ('IntersectionObserver' in window && page === 'index') {
-    document.querySelectorAll('.catalog .card, .cats, .channel .ch-in').forEach((c) => c.setAttribute('data-rv', ''));
+    document.querySelectorAll('.catalog .card, .cats, .rules .rules-in').forEach((c) => c.setAttribute('data-rv', ''));
     const io = new IntersectionObserver((entries) => {
       const rows = new Map();
       entries.forEach((e) => {

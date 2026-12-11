@@ -125,8 +125,8 @@ html[data-theme='day'] .ico-moon, html[data-theme='night'] .ico-sun { display: n
 
 /* ---------- первый экран: моды недели пьедесталом ---------- */
 /* на главной шапка сразу сплошная: первый экран больше не кадр на весь экран */
-body[data-page='index'] .top { background: transparent; color: var(--text); }
-body[data-page='index'] .top.solid { background: var(--bg); }
+body:is([data-page='index'], [data-page='soon'], [data-page='check']) .top { background: transparent; color: var(--text); }
+body:is([data-page='index'], [data-page='soon'], [data-page='check']) .top.solid { background: var(--bg); }
 /* поиск в шапке — только значок: довозит до поля в каталоге */
 .top .find-btn { margin-left: auto; }
 /* «Канал» в шапке контурный, чтобы не спорить с главной кнопкой «Скачать» */
@@ -263,14 +263,16 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 /* ---------- канал ---------- */
 /* Та же сетка, что у каталога: текст в колонке 1, кадр в колонках 2–4. Текст одной группой от верха кадра,
    высота кадра под высоту текста. Без плашки и градиента: кадр и текст на фоне страницы. */
-.channel { --cols: 4; padding: var(--s10) var(--edge); }
-.ch-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); }
-.ch-pic { grid-column: 3 / -1; grid-row: 1; margin: 0; aspect-ratio: 16 / 9; border-radius: var(--r-frame); overflow: hidden; background: var(--bg-2); }
-.ch-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.ch-copy { grid-column: 1 / 3; grid-row: 1; display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
-.ch-copy .rubric { margin: 0; color: var(--text-2); }
-.ch-copy h2 { margin-top: var(--s3); font-size: var(--t-h2); }
-.ch-p { margin: 0 0 var(--s6); max-width: 52ch; color: var(--text-2); line-height: 1.5; text-wrap: pretty; }
+.rules { --cols: 4; padding: var(--s10) var(--edge); }
+.rules-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s6); align-items: start;
+  padding-top: var(--s6); border-top: 1px solid var(--line); }
+.rules-in > h2 { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: clamp(2.25rem, 3vw, 2.75rem); text-wrap: balance; }
+.rule { min-width: 0; }
+.rule h3 { margin: 0; font: 600 var(--t-body)/1.4 var(--f-text); }
+.rule p { margin: var(--s2) 0 0; color: var(--text-2); font-size: var(--t-s); line-height: 1.55; text-wrap: pretty; }
+.rule .lnk { display: inline-block; margin-top: var(--s3); font-size: var(--t-s); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.rule .lnk:hover { text-decoration-color: currentColor; }
+.rules-act { grid-column: 2 / -1; }
 
 /* ---------- подвал: тот же кадр, что в первом экране ---------- */
 /* полоса воды с того же кадра: жёсткий край сверху, без растворения в фон; кадрирована по воде, а не по причалу */
@@ -325,13 +327,26 @@ html[data-theme='night'] .m-hero .hero-pic.dim img { filter: brightness(.62) sat
 .pass-note { margin: var(--s3) 0 0; font-size: var(--t-s); color: var(--text-2); text-wrap: balance; }
 .report { display: inline-block; margin-top: var(--s5); font-size: var(--t-s); color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .report:hover { color: var(--text); }
+html[data-theme='night'] { --warn: #F2C94C; --warn-bg: rgba(242, 201, 76, .12); }
+html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
+.av { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s3); margin-top: var(--s5); padding: var(--s4); border-radius: var(--r-ctl); background: var(--bg); }
+.av .ico { width: 24px; height: 24px; color: var(--text); }
+.av p { margin: 0; }
+.av-h { font-weight: 600; line-height: 1.4; }
+.av-m { margin-top: var(--s1) !important; font-size: var(--t-s); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.av-m a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.av[data-s='warn'] { background: var(--warn-bg); }
+.av[data-s='warn'] :is(.ico, .av-h) { color: var(--warn); }
+.pass .av + .pill { margin-top: var(--s4); }
 /* мод без скриншотов и шагов: под коротким текстом паспорт строкой на всю сетку, а не колонкой рядом с пустотой.
    Данные в колонках 1–3 по три в ряд, «Скачать» и подписи в последней колонке — на линии паспорта в обычном виде */
 .m-body:not(:has(.m-gal)) .m-text { grid-column: 1 / -1; }
 .m-body:not(:has(.m-gal)) .pass { grid-column: 1 / -1; position: static; margin-top: var(--s8); display: grid; grid-template-columns: subgrid; align-content: start; }
 .m-body:not(:has(.m-gal)) .pass dl { grid-column: 1 / -2; grid-row: 1 / span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); align-content: start; }
-.m-body:not(:has(.m-gal)) .pass .pill { grid-column: -2 / -1; margin-top: 0; }
-.m-body:not(:has(.m-gal)) .pass :is(.pass-note, .report) { grid-column: -2 / -1; }
+.m-body:not(:has(.m-gal)) .pass .pill { grid-column: -2 / -1; }
+.m-body:not(:has(.m-gal)) .pass :is(.av, .pass-note, .report) { grid-column: -2 / -1; }
+.m-body:not(:has(.m-gal)) .pass .av { margin-top: 0; }
+.m-body:not(:has(.m-gal)) .pass dl { grid-row: 1 / span 4; }
 
 .m-sec { --cols: 4; padding: var(--s10) var(--edge); }
 .gal-main { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin-top: var(--s6); }
@@ -366,6 +381,41 @@ html[data-theme='night'] .ba-band { --tone: var(--tone-n, #232744); }
 .m-sec .grid.sim { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
 .m-sec .grid.sim > :nth-child(n+5) { display: none; }
 .m-gal { position: relative; margin-top: var(--s10); }
+
+/* =========================== до релиза и проверка файла =========================== */
+.soon, .chk { padding: calc(72px + var(--s8)) var(--edge) var(--s10); }
+.soon-h { margin: 0; font: 500 var(--t-hero)/.92 var(--f-display); letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; text-box: trim-both cap alphabetic; }
+.soon-sub { margin: var(--s5) 0 0; max-width: 52ch; font-size: var(--t-lead); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.status { margin: var(--s8) 0 0; padding: var(--s4) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s6); }
+.status div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+.status dt { color: var(--text-2); }
+.status dd { margin: 0; }
+.status dd:first-of-type { grid-column: 2 / 4; font-weight: 600; }
+.status dd:last-of-type { grid-column: 4; justify-self: end; color: var(--text-2); font-size: var(--t-s); }
+.next { margin-top: var(--s9); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s7); }
+.next > div { grid-column: span 2; display: grid; gap: var(--s3); justify-items: start; align-content: start; max-width: 520px; }
+.next h2 { margin: 0; font: 500 var(--t-lead)/1.3 var(--f-text); }
+.next p { margin: 0; color: var(--text-2); text-wrap: pretty; }
+.next .pill, .next .btn-line { margin-top: var(--s3); }
+
+.drop { margin-top: var(--s8); display: grid; justify-items: center; gap: var(--s2); padding: var(--s11) var(--s6); border: 1px dashed var(--text-2); border-radius: var(--r-frame);
+  background: var(--bg-2); text-align: center; cursor: pointer; transition: border-color var(--d-ui) var(--ease), background-color var(--d-ui) var(--ease); }
+.drop:hover, .drop.on { border-color: var(--text); }
+.drop:has(input:focus-visible) { outline: 2px solid var(--mark); outline-offset: 3px; }
+.drop .ico { width: 32px; height: 32px; color: var(--text-2); margin-bottom: var(--s2); }
+.drop-h { font-size: var(--t-lead); font-weight: 500; }
+.drop-h u { text-decoration-color: var(--line); text-underline-offset: 4px; }
+.drop-m { font-size: var(--t-s); color: var(--text-2); }
+.res { margin-top: var(--s6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s4); align-items: start; }
+.res[hidden] { display: none; }
+.res dl { grid-column: 1 / 4; margin: 0; }
+.res dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--t-s); }
+.res dt { color: var(--text-2); }
+.res dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.res .hash { font: 500 var(--t-s)/1.5 ui-monospace, Menlo, monospace; }
+.res .av { grid-column: 4; margin-top: 0; }
+.res .pill { grid-column: 4; justify-content: center; }
 
 /* ---------- занавес смены темы (View Transitions) ---------- */
 #dusk { display: none; }
@@ -532,12 +582,10 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .ha-m { color: var(--text-2); }
 
   /* канал на телефоне: кадр, под ним текст на той же левой линии */
-  .channel { padding: var(--s8) var(--edge); }
-  .ch-in { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
-  .ch-pic, .ch-copy { grid-column: 1; grid-row: auto; }
-  .ch-pic { aspect-ratio: 16 / 9; border-radius: var(--r-card); }
-  .ch-copy { gap: var(--s4); }
-  .channel h2 { overflow-wrap: break-word; }
+  .rules { padding: var(--s8) var(--edge); }
+  .rules-in { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+  .rules-in > h2, .rules-act { grid-column: 1; grid-row: auto; }
+  .rules-act .btn-line { width: 100%; justify-content: center; }
 
   /* панель каталога на телефоне — одна строка 48 px: поиск и сортировка списком. Липкая; при прокрутке вниз
      уходит под шапку, при прокрутке вверх возвращается (класс .tuck ставит theme.js) */
@@ -578,6 +626,20 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .m-text { display: contents; }
   .m-what { order: 1; } .pass { order: 2; grid-column: 1 / -1; position: static; } .m-gal { order: 3; } .how { order: 4; }
   .m-gal, .how { margin-top: 0; }
+  .soon, .chk { padding: calc(64px + var(--s6)) var(--edge) var(--s8); }
+  .soon-h { font-size: 2.75rem; }
+  .soon-sub { font-size: var(--t-body); }
+  .status { margin-top: var(--s6); grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s4); }
+  .status div { row-gap: 2px; }
+  .status dd:first-of-type { grid-column: 2; justify-self: end; }
+  .status dd:last-of-type { grid-column: 1 / -1; justify-self: start; }
+  .next { margin-top: var(--s8); grid-template-columns: minmax(0, 1fr); }
+  .next > div { grid-column: 1; max-width: none; }
+  .next .pill, .next .btn-line { width: 100%; justify-content: center; }
+  .drop { padding: var(--s9) var(--s4); }
+  .res { grid-template-columns: minmax(0, 1fr); }
+  .res dl, .res .av, .res .pill { grid-column: 1; }
+  .res dl div { grid-template-columns: 88px minmax(0, 1fr); }
   .m-body:not(:has(.m-gal)) .pass { display: block; margin-top: 0; }
   .m-body:not(:has(.m-gal)) .pass dl { grid-template-columns: minmax(0, 1fr); }
   .m-body:not(:has(.m-gal)) .pass .pill { margin-top: var(--s6); }
@@ -585,21 +647,22 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .thumbs { gap: var(--s2); }
 }
 @media (min-width: 1680px) {
-  .ha, .catalog, .channel, .m-body, .m-sec, .m-ba { --cols: 5; }
+  .ha, .catalog, .rules, .m-body, .m-sec, .m-ba { --cols: 5; }
   .ha-tabs { grid-column: 2 / span 3; }
+  .rules-act { grid-column: 2 / span 3; }
   .m-sec .grid.sim > :nth-child(5) { display: grid; }
   /* текст, скриншоты и до/после — те же 3 колонки, что на 1440: на 4 колонках кадр 16:9 выше экрана */
   .m-text, .ba-in > * { grid-column: 1 / span 3; }
   .cat-main .grid, .more { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
-  .catalog, .channel, .m-body, .m-sec, .m-ba { --cols: 3; }
+  .catalog, .rules, .m-body, .m-sec, .m-ba { --cols: 3; }
   .m-sec .grid.sim > :nth-child(n+4) { display: none; }
   .cat-main .grid, .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ha-bar { display: block; padding: 0 var(--s6) var(--s6); }
   .ha-h { padding: 0 0 var(--s4); }
   .ha-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ha-tabs li:last-child .ha-tab { padding-right: 0; }
-  .ch-copy { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s6); }
-  .ch-pic { grid-column: 1 / -1; }
+  .rules-in > h2 { grid-column: 1 / -1; grid-row: auto; }
+  .rules-act { grid-column: 1 / -1; }
 }

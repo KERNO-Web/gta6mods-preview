@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверить файл — gta6mods</title>
+<script>(function(){var d=document.documentElement,t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=h>=7&&h<19?'day':'night'}d.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="check">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+  <symbol id="i-shield-ok" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+</svg>
+<div id="dusk" aria-hidden="true"></div>
+
+<header class="top solid">
+  <a class="mark" href="index.html" aria-label="gta6mods, на главную">gta<b>6</b>mods</a>
+  <a class="tool find-btn" href="index.html#catalog" aria-label="Поиск модов"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="t-label">Поиск</span></a>
+  <nav class="lang" aria-label="Язык"><a href="#" aria-current="true">RU</a><a href="#">EN</a></nav>
+  <button class="tool time-btn" type="button"><svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg><span class="t-label">День</span></button>
+  <a class="pill sm" href="https://t.me/" rel="noopener">Канал</a>
+</header>
+
+<main>
+  <!-- проверка скачанного файла: отпечаток SHA-256 считается в браузере, файл никуда не уходит.
+       На сайте: по отпечатку ищем мод в нашей базе и даём ссылку на публичный отчёт VirusTotal (без API). -->
+  <section class="chk" aria-labelledby="chk-h">
+    <h1 class="soon-h" id="chk-h">Проверить файл</h1>
+    <p class="soon-sub">Скачали мод здесь или где-то ещё? Перетащите архив сюда, и&nbsp;мы покажем его отпечаток, отчёт антивирусов и&nbsp;есть ли он в&nbsp;нашем каталоге.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" class="sr">
+      <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+      <span class="drop-h">Перетащите файл или <u>выберите на&nbsp;компьютере</u></span>
+      <span class="drop-m">Файл остаётся у&nbsp;вас: считаем только отпечаток</span>
+    </label>
+    <div class="res" id="res" hidden>
+      <dl>
+        <div><dt>Файл</dt><dd id="r-name"></dd></div>
+        <div><dt>Размер</dt><dd class="num" id="r-size"></dd></div>
+        <div><dt>SHA-256</dt><dd class="hash num" id="r-hash">считаем…</dd></div>
+      </dl>
+      <div class="av" data-s="ok" id="r-our">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <div>
+          <p class="av-h">В&nbsp;нашем каталоге такого файла нет</p>
+          <p class="av-m">Это не&nbsp;значит, что он опасен. Посмотрите отчёт антивирусов.</p>
+        </div>
+      </div>
+      <a class="pill" id="r-vt" href="#" rel="noopener" target="_blank">Открыть отчёт VirusTotal</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="mark" href="index.html">gta<b>6</b>mods</a>
+      <p>Фанатский сайт модов GTA VI. Не&nbsp;связан с&nbsp;Rockstar Games и&nbsp;Take-Two Interactive. Моды ставите на&nbsp;свой риск.</p>
+    </div>
+    <ul>
+      <li><a href="#">Предложить мод</a></li>
+      <li><a href="#">Как поставить моды</a></li>
+      <li><a href="check.html">Проверить файл</a></li>
+      <li><a href="https://t.me/" rel="noopener">Канал в Telegram</a></li>
+    </ul>
+    <ul>
+      <li><a href="#">Пользовательское соглашение</a></li>
+      <li><a href="#">Пожаловаться, DMCA</a></li>
+      <li><a href="#">English version</a></li>
+    </ul>
+  </div>
+  <div class="foot-low"><span>© 2026 gta6mods</span><span>Каждый файл проверен антивирусом</span></div>
+</footer>
+<script>
+(function () {
+  var drop = document.getElementById('drop'), inp = document.getElementById('file'), res = document.getElementById('res');
+  var fmt = function (b) { return b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(b / 1024)) + ' КБ'; };
+  function take(f) {
+    if (!f) return;
+    res.hidden = false;
+    requestAnimationFrame(function () { res.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    document.getElementById('r-name').textContent = f.name;
+    document.getElementById('r-size').textContent = fmt(f.size);
+    var h = document.getElementById('r-hash'); h.textContent = 'считаем…';
+    f.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); }).then(function (d) {
+      var hex = [].map.call(new Uint8Array(d), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      h.textContent = hex;
+      document.getElementById('r-vt').href = 'https://www.virustotal.com/gui/file/' + hex;
+    });
+  }
+  inp.addEventListener('change', function () { take(inp.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('on'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('on'); }); });
+  drop.addEventListener('drop', function (ev) { take(ev.dataTransfer.files[0]); });
+})();
+</script>
+<script src="lenis.min.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
