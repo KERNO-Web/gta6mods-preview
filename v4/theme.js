@@ -90,7 +90,7 @@
   if (findBtn && page !== 'index') findBtn.addEventListener('click', () => { try { sessionStorage.setItem('find', '1'); } catch (e) {} });
 
   /* ---------- карточки ---------- */
-  const fmt = (n) => n.toLocaleString('ru-RU');
+  const fmt = (n) => (n == null ? '' : n.toLocaleString('ru-RU'));
   const src = (n) => `../img/${n}.jpg`;
   const ICO = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   function card(slug) {
@@ -98,7 +98,7 @@
     return `<a class="card" href="mod.html?m=${slug}" data-mod="${slug}">
       <span class="card-fr"><img class="card-pic" src="${src(m.img)}" alt="" width="1280" height="720" decoding="async"></span>
       <h3>${m.t}</h3>
-      <div class="card-meta"><span>${m.c}</span><span class="n num"><span>${ICO('dl')}<span class="sr">Скачиваний:</span>${fmt(m.d)}</span><span>${ICO('heart')}<span class="sr">Лайков:</span>${fmt(m.l)}</span></span></div>
+      <div class="card-meta"><span>${m.c}</span><span class="n num">${m.d ? `<span>${ICO('dl')}<span class="sr">Скачиваний:</span>${fmt(m.d)}</span>` : ''}${m.l ? `<span>${ICO('heart')}<span class="sr">Лайков:</span>${fmt(m.l)}</span>` : ''}</span></div>
     </a>`;
   }
   document.querySelectorAll('[data-cards]').forEach((box) => {
@@ -248,6 +248,91 @@
 
   /* переход карточка → мод и сборка шапки мода — в vt.js (грузится в <head>) */
 
+  /* ---------- мод из источника (GitHub, Fluxer): откуда мод, на чём работает, цепочка установки ----------
+     Паспорт: автор и источник ссылками, лицензия, звёзды, дата релиза; кнопка ведёт на релиз у автора.
+     «На чём работает»: предупреждение про ПК-порт, что ещё нужно, отметки игроков по раннерам.
+     «Как поставить»: шаги с заголовками (раннер → лаунчер или загрузчик → файл мода) и «Как проверить».
+     Нет поля — нет строки или блока. */
+  const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const dayMon = (iso) => { const [, mo, d] = iso.split('-').map(Number); return `${d} ${MON[mo - 1]}`; };
+  const fullDate = (iso) => `${dayMon(iso)} ${iso.slice(0, 4)}`;
+  function sourceMod(m) {
+    const s = m.src, P = m.port || {};
+    const host = { github: 'GitHub', fluxer: 'Fluxer' }[s.kind] || 'сайте автора';
+    const repo = `https://github.com/${s.repo}`;
+    const rel = `${repo}/releases/tag/${s.tag}`;
+    const ext = ' target="_blank" rel="noopener"';
+    const ver = s.tag.replace(/^v/, '').replace(/-/g, ' ');
+
+    // паспорт
+    const pass = document.querySelector('.pass');
+    const rows = [
+      ['Автор', `<a href="https://github.com/${s.author}"${ext}>${s.author}</a>`],
+      ['Источник', `<a href="${repo}"${ext}>${host}</a>`],
+      ['Версия мода', `<span class="num">${m.v}</span>`],
+      ['Версия игры', P.build ? `<a href="#run"><span class="num">${P.build}</span>, ПК-порт</a>` : ''],
+      ['Обновлён', `<span class="num">${fullDate(s.at)}</span>`],
+      ['Лицензия', s.licence ? s.licence[0].toUpperCase() + s.licence.slice(1) : ''],
+      ['Звёзд на GitHub', s.kind === 'github' && s.stars != null ? `<span class="num">${fmt(s.stars)}</span>` : ''],
+    ].filter((r) => r[1]);
+    pass.querySelector('dl').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    const avm = pass.querySelector('.av-m');
+    if (avm) avm.innerHTML = `Антивирус проверил файл релиза ${dayMon(s.at)}. <a href="#">Отчёт VirusTotal</a>&nbsp;· <a href="check.html">Проверить свой файл</a>`;
+    const pill = pass.querySelector('.pill');
+    pill.innerHTML = `${ICO('dl')}Скачать с ${host}`;
+    pill.href = rel; pill.target = '_blank'; pill.rel = 'noopener';
+    pass.querySelector('.pass-note').textContent = `Откроется релиз ${ver} на ${host}. Файл хранит автор, мы считаем только переходы`;
+    if (!s.claimed) pass.querySelector('.report').insertAdjacentHTML('beforebegin',
+      '<p class="claim">Автор ещё не подтвердил страницу. <a href="#">Вы автор? Заберите мод</a></p>');
+
+    // откуда описание — строкой под текстом
+    const what = document.querySelector('.m-what');
+    what.insertAdjacentHTML('beforeend', `<p class="m-src">Описание и установка по README автора на ${host}: <a href="${repo}"${ext}>${s.repo}</a></p>`);
+
+    // на чём работает
+    if (P.build) {
+      const verdict = (y, n) => (y === 0 ? ['no', 'Не работает'] : y / n >= 0.75 ? ['ok', 'Работает'] : ['mid', 'Через раз']);
+      const runs = (P.runs || []).slice().sort((a, b) => b[2] - a[2]);
+      let h = `<h2 class="display" id="run-t">На чём работает</h2>
+        <div class="port">${ICO('alert')}<div><p class="port-h">Мод для неофициального ПК-порта</p>
+        <p class="port-m">GTA VI на ПК официально не вышла. Мод работает в фанатских сборках-раннерах на версии игры <span class="num">${P.build}</span>, возможны вылеты. Раннеров и файлов игры на сайте нет.</p></div></div>`;
+      if (P.needs && P.needs.length) h += `<dl class="req">${P.needs.map((d) => `<div><dt>Нужно</dt><dd><a href="mod.html?m=${d.slug}">${d.name}</a> ${d.t}</dd></div>`).join('')}</dl>`;
+      if (runs.length) {
+        h += `<table class="compat"><caption class="sr">Отметки игроков по раннерам</caption>
+          <thead><tr><th scope="col">Раннер</th><th scope="col">Итог</th><th scope="col" class="c-n">Отметки игроков</th></tr></thead><tbody>${
+          runs.map(([name, y, n]) => { const [k, t] = verdict(y, n); return `<tr data-v="${k}"><th scope="row">${name}</th><td>${t}</td><td class="c-n num">${y} из ${n}</td></tr>`; }).join('')
+        }</tbody></table>
+        <p class="compat-note">«Работает» отмечает игрок, который поставил мод на этот раннер. Данные на&nbsp;${fullDate(P.at)}.</p>`;
+      }
+      if (P.claimed && P.claimed.length) h += `<p class="compat-note">Ещё не проверяли: ${P.claimed.join(', ')}. Автор пишет, что мод работает и в них.</p>`;
+      const run = document.createElement('section');
+      run.className = 'run'; run.id = 'run'; run.setAttribute('aria-labelledby', 'run-t');
+      run.innerHTML = h;
+      what.after(run);
+    }
+
+    // скриншоты: только картинки из репозитория; нет — блока нет
+    const gal = document.querySelector('.m-gal');
+    if (gal) {
+      if (m.shots && m.shots.length) {
+        const g = gal.querySelector('.gal-main');
+        g.src = m.shots[0].src; g.alt = m.shots[0].alt;
+        if (m.shots.length === 1) { gal.querySelector('.thumbs').remove(); gal.querySelector('h2').textContent = 'Скриншот'; }
+        g.insertAdjacentHTML('afterend', `<p class="gal-cap">Снимок из репозитория автора</p>`);
+      } else gal.remove();
+    }
+
+    // цепочка установки
+    const how = document.querySelector('.how');
+    if (how) {
+      if (!m.install) { how.remove(); return; }
+      how.querySelector('.steps').innerHTML = m.install.map((st) => `<li><div><p class="st-h">${st.h}</p><p class="st-t">${st.t}</p>${
+        st.map ? `<dl class="st-map">${st.map.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}${
+        st.after ? `<p class="st-t">${st.after}</p>` : ''}</div></li>`).join('');
+      if (m.verify) how.insertAdjacentHTML('beforeend', `<div class="verify"><h3>Как проверить, что работает</h3><p>${m.verify}</p></div>`);
+    }
+  }
+
   /* ---------- страница мода (шапку уже заполнил инлайн-скрипт) ---------- */
   if (page === 'mod') {
     const qs = new URLSearchParams(location.search);
@@ -256,6 +341,7 @@
     const set = (f, v) => document.querySelectorAll(`.m-body [data-f="${f}"]`).forEach((el) => (el.textContent = v));
     set('author', m.a); set('size', m.size); set('ver', m.v); set('dl', fmt(m.d));
     document.querySelectorAll('.ba-box img').forEach((el) => (el.src = src(m.img)));
+    if (m.src) sourceMod(m);
     // цвет полосы до/после — средний тон кадра мода, притушенный до тёмной ступени (день чуть светлее ночи)
     const band = document.querySelector('.ba-band');
     if (band) {

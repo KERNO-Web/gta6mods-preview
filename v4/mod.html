@@ -25,6 +25,8 @@
   <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
   <symbol id="i-shield-ok" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
 </svg>
 <div id="dusk" aria-hidden="true"></div>
 
@@ -56,7 +58,9 @@
       </div>
     </div>
     <script>/* текст шапки тоже сразу, чтобы в перелёте не сменился на глазах */
-    (function(){var m=MODS[new URLSearchParams(location.search).get('m')]||MODS['leonida-clear-air'],f=function(k,v){document.querySelectorAll('.m-copy [data-f="'+k+'"]').forEach(function(e){e.textContent=v})};f('title',m.t);f('cat',m.c);f('size',m.size);f('likes',m.l.toLocaleString('ru-RU'));var l=document.querySelector('.m-lede');if(m.lede)l.textContent=m.lede;else if(m.img!=='city-day')l.remove()})();</script>
+    (function(){var m=MODS[new URLSearchParams(location.search).get('m')]||MODS['leonida-clear-air'],f=function(k,v){document.querySelectorAll('.m-copy [data-f="'+k+'"]').forEach(function(e){e.textContent=v})};f('title',m.t);f('cat',m.c);f('size',m.size);f('likes',m.l?m.l.toLocaleString('ru-RU'):'');var l=document.querySelector('.m-lede');if(m.lede)l.textContent=m.lede;else if(m.img!=='city-day')l.remove();
+    /* файл лежит у автора (GitHub, Fluxer): кнопка ведёт на релиз через наш счётчик переходов, размер не показываем — его знает только источник */
+    if(m.src){var a=document.querySelector('.m-copy .pill');a.innerHTML='<svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Скачать с '+({github:'GitHub',fluxer:'Fluxer'}[m.src.kind]||'сайта автора');a.href='https://github.com/'+m.src.repo+'/releases/tag/'+m.src.tag;a.target='_blank';a.rel='noopener'}})();</script>
   </section>
 
   <div class="m-body" id="m-body">
@@ -113,8 +117,9 @@
       <a class="report" href="#">Пожаловаться на мод</a>
     </aside>
   </div>
-  <script>/* текст «Что меняет» — свой у каждого мода; скриншотов и шагов нет — блоков нет (страница полная и без них) */
-  (function(){var m=MODS[new URLSearchParams(location.search).get('m')];if(!m||!m.w)return;var w=document.querySelector('.m-what');w.querySelectorAll('p').forEach(function(p){p.remove()});var p=document.createElement('p');p.textContent=m.w;w.appendChild(p);document.querySelectorAll('.m-gal, .how').forEach(function(e){e.remove()})})();</script>
+  <script>/* текст «Что меняет» — свой у каждого мода; скриншотов и шагов нет — блоков нет (страница полная и без них).
+     У модов из источника (src) шаги, совместимость и паспорт собирает theme.js, здесь только текст и заголовок */
+  (function(){var m=MODS[new URLSearchParams(location.search).get('m')];if(!m||!m.w)return;var w=document.querySelector('.m-what');w.querySelectorAll('p').forEach(function(p){p.remove()});var p=document.createElement('p');p.textContent=m.w;w.appendChild(p);if(m.wh)w.querySelector('h2').textContent=m.wh;if(!m.src)document.querySelectorAll('.m-gal, .how').forEach(function(e){e.remove()})})();</script>
 
   <!-- до и после: тот же приём, что пьедестал на главной — кадр вылезает за верх полосы цвета этого мода.
        Цвет полосы считает скрипт по кадру мода (на сайте — сервер вместе с обложкой) -->
