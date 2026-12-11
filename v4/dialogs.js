@@ -1,4 +1,4 @@
-// gta6mods v4 — окна и формы: поиск по модам (кнопка «Поиск» в шапке, клавиши / и Ctrl+K),
+// gtavimods v4 — окна и формы: поиск по модам (кнопка «Поиск» в шапке, клавиши / и Ctrl+K),
 // жалоба на мод (ссылки с data-complaint и адрес #complaint), форма заявки на submit.html и статус заявки на submission.html.
 // Грузится после theme.js (берёт оттуда gtaMatch, gtaShort). Данные — mods.js.
 //
@@ -338,7 +338,7 @@
         if (!r.ok) { showErrors(sub, r.errors || { fileUrl: r.error || 'Не получилось отправить. Попробуйте ещё раз' }); return; }
         try { sessionStorage.setItem('sub-title', v.modTitle); } catch (err) {}
         const link = `submission.html?t=${r.token}&s=NEW`;
-        const shown = `gta6mods.org${r.statusUrl}`;
+        const shown = `gtavimods.org${r.statusUrl}`;
         const sec = document.querySelector('.sub');
         sec.innerHTML = `
           <h1 class="soon-h" id="sub-h" tabindex="-1">Заявка принята</h1>
@@ -381,6 +381,6 @@
     dl.querySelector('[data-v=status]').textContent = S[s][2];
     dl.querySelectorAll('[data-v=day]').forEach((d) => { d.textContent = day; });
     st.querySelectorAll('[data-when]').forEach((b) => { b.hidden = !b.dataset.when.split(' ').includes(s); });
-    document.title = `${S[s][0]} — gta6mods`;
+    document.title = `${S[s][0]} — gtavimods`;
   }
 })();

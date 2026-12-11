@@ -1,4 +1,4 @@
-// gta6mods v4: тема = время суток, плавная прокрутка, первый экран, карточки, страница мода, до/после.
+// gtavimods v4: тема = время суток, плавная прокрутка, первый экран, карточки, страница мода, до/после.
 // Начальная тема и класс .wait (прячет первый экран до шрифта и кадра) ставятся инлайн-скриптом в <head>; данные модов — mods.js.
 (function () {
   const root = document.documentElement;
@@ -483,7 +483,7 @@
     const main = document.querySelector('.gal-main');
     const catHref = `index.html${CAT[m.c] ? `?cat=${CAT[m.c]}` : ''}#catalog`;
     document.querySelectorAll('[data-f="cat"], [data-f-cat-link]').forEach((el) => (el.href = catHref));
-    document.title = `${m.t} — gta6mods`;
+    document.title = `${m.t} — gtavimods`;
     const sim = document.querySelector('[data-similar]');
     if (sim) {
       const keys = Object.keys(MODS).filter((k) => k !== slug);
@@ -628,7 +628,7 @@
     if (!Number.isNaN(v)) n.textContent = fmt(v + (on ? -1 : 1));
   }));
 
-  /* ---------- подвал: правила лесенкой, кадр из фона темы, буквы gta6mods волной (CSS, раздел 4 «движение»).
+  /* ---------- подвал: правила лесенкой, кадр из фона темы, буквы gtavimods волной (CSS, раздел 4 «движение»).
      Один раз: элемент отписывается после входа. Без IO или при reduced-motion data-fm не ставится и ничего не прячется.
      Сцена стартует, когда в экран попало само слово (иначе на ПК буквы выезжают ниже края), и ждёт декодирования
      неба и города своей темы не дольше 500 мс, чтобы не проявлялся пустой фон и картинка не выскакивала посреди входа. ---------- */
