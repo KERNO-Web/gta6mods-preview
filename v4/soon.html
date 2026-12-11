@@ -54,12 +54,17 @@
   </section>
 </main>
 
-<!-- Подвал-сцена (по мотиву TerraFirma): подвал лежит на настоящем кадре игры, кадр поднимается из тёмного.
-     Сверху обращение к авторам: метка, фраза и «Предложить свой мод» справа, под ними три правила публикации строкой через точку.
-     Ниже открытый кадр, на тёмной земле название сайта. Внизу навигация и документы, под ними юридика.
-     Одинаковый на всех страницах, кроме кадра (на mod.html другой). Хуки для моушна: .foot-scene, .foot-scene img, .foot-word. -->
+<!-- Подвал-постер (круг 5, приём постера GTA VI «3 DAYS»): кадр на весь подвал в три слоя.
+     Небо (.foot-scene) → кремовое gta6mods в небе (.foot-word) → город вырезан и стоит перед буквами (.foot-cut).
+     День: залив с яхтами, ночь: ночной Вайс-Сити. Под словом обращение к авторам и три правила, ниже ссылки и юридика
+     на вуали цвета темы. Одинаковый на всех страницах. Хуки моушна: .foot-scene, .foot-stage, .foot-word .ch, .foot-cut, .foot-go. -->
 <footer class="foot">
   <div class="foot-in">
+    <div class="foot-stage">
+      <div class="foot-scene" aria-hidden="true"><img class="is-day" data-src="../img/4k/web/foot-day-sky-1920.webp" data-srcset="../img/4k/web/foot-day-sky-1920.webp 1920w, ../img/4k/web/foot-day-sky-2560.webp 2560w, ../img/4k/web/foot-day-sky-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="is-night" data-src="../img/4k/web/foot-night-sky-1920.webp" data-srcset="../img/4k/web/foot-night-sky-1920.webp 1920w, ../img/4k/web/foot-night-sky-2560.webp 2560w, ../img/4k/web/foot-night-sky-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1210" loading="lazy" decoding="async"></div>
+      <p class="foot-word" aria-hidden="true"><span class="ch" style="--i:0">g</span><span class="ch" style="--i:1">t</span><span class="ch" style="--i:2">a</span><b class="ch" style="--i:3">6</b><span class="ch" style="--i:4">m</span><span class="ch" style="--i:5">o</span><span class="ch" style="--i:6">d</span><span class="ch" style="--i:7">s</span></p>
+      <div class="foot-cut" aria-hidden="true"><img class="is-day" data-src="../img/4k/web/foot-day-city-1920.webp" data-srcset="../img/4k/web/foot-day-city-1920.webp 1920w, ../img/4k/web/foot-day-city-2560.webp 2560w, ../img/4k/web/foot-day-city-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"><img class="is-night" data-src="../img/4k/web/foot-night-city-1920.webp" data-srcset="../img/4k/web/foot-night-city-1920.webp 1920w, ../img/4k/web/foot-night-city-2560.webp 2560w, ../img/4k/web/foot-night-city-3840.webp 3840w" sizes="(max-width: 900px) 200vw, 118vw" alt="" width="1920" height="1210" loading="lazy" decoding="async"></div>
+    </div>
     <div class="foot-cta">
       <p class="foot-label">Для авторов</p>
       <h2 class="foot-h">Сделали мод? Пришлите ссылку</h2>
@@ -69,10 +74,6 @@
         <li><b class="rule-h">Каждый файл проверен</b><span class="rule-t">Архив проверяет антивирус, на&nbsp;странице мода отпечаток и&nbsp;отчёт VirusTotal</span><a class="foot-act" href="check.html">Как проверяем</a></li>
         <li><b class="rule-h">Жалобу разбираем за&nbsp;48&nbsp;часов</b><span class="rule-t">Если мод выложен без разрешения или файл вызывает сомнения</span><a class="foot-act" href="#">Пожаловаться на&nbsp;мод</a></li>
       </ul>
-    </div>
-    <div class="foot-stage">
-      <div class="foot-scene" aria-hidden="true"><img class="is-day" src="../img/4k/web/vc-day-boats-1600.jpg" srcset="../img/4k/web/vc-day-boats-1600.jpg 1600w, ../img/4k/web/vc-day-boats-2560.jpg 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"><img class="is-night" src="../img/4k/web/vc-night-skyline-1600.jpg" srcset="../img/4k/web/vc-night-skyline-1600.jpg 1600w, ../img/4k/web/vc-night-skyline-2560.jpg 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
-      <p class="foot-word" aria-hidden="true"><span class="ch" style="--i:0">g</span><span class="ch" style="--i:1">t</span><span class="ch" style="--i:2">a</span><b class="ch" style="--i:3">6</b><span class="ch" style="--i:4">m</span><span class="ch" style="--i:5">o</span><span class="ch" style="--i:6">d</span><span class="ch" style="--i:7">s</span></p>
     </div>
     <div class="foot-row">
       <nav class="foot-nav" aria-label="Ссылки сайта">

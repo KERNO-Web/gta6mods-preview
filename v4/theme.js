@@ -18,6 +18,7 @@
   label();
   let wipeId = 0;
   function setTheme(next) {
+    footLoad(next, true);
     const apply = () => { root.dataset.theme = next; label(); };
     if (reduce.matches || !document.startViewTransition) { apply(); return; }
     const id = ++wipeId;
@@ -31,14 +32,22 @@
     setTheme(next);
   };
   if (btn) btn.addEventListener('click', window.gtaToggleTheme);
-  /* кадр подвала другой темы скрыт (display:none, lazy) и не грузится зря; навёл или сфокусировал кнопку темы —
-     догружаем его заранее, чтобы после переключения кадр был на месте сразу */
+  /* слои подвала (небо и город) у каждой темы свои. Адрес в data-srcset: Chromium у края экрана грузит и
+     скрытые display:none картинки с loading=lazy, поэтому адрес получает только тема, которая нужна.
+     Своя тема — сразу (дальше обычный lazy), другая — при наведении или фокусе на кнопку темы и при переключении,
+     чтобы после клика кадр был на месте */
+  function footLoad(theme, eager) {
+    document.querySelectorAll('.foot .is-' + theme + '[data-srcset]').forEach((i) => {
+      if (eager) i.loading = 'eager';
+      i.sizes = i.getAttribute('sizes') || '';
+      i.srcset = i.dataset.srcset; i.src = i.dataset.src;
+      i.removeAttribute('data-srcset'); i.removeAttribute('data-src');
+    });
+  }
+  footLoad(root.dataset.theme);
+  window.gtaFootLoad = footLoad;
   if (btn) {
-    const warm = () => {
-      document.querySelectorAll('.foot-scene img').forEach((i) => {
-        if (getComputedStyle(i).display === 'none') i.loading = 'eager';
-      });
-    };
+    const warm = () => footLoad(root.dataset.theme === 'night' ? 'day' : 'night', true);
     ['pointerenter', 'focus', 'touchstart'].forEach((t) => btn.addEventListener(t, warm, { once: true, passive: true }));
   }
 
@@ -557,7 +566,7 @@
   /* ---------- подвал: правила лесенкой, кадр из фона темы, буквы gta6mods волной (CSS, раздел 4 «движение»).
      Один раз: элемент отписывается после входа. Без IO или при reduced-motion data-fm не ставится и ничего не прячется.
      Сцена стартует, когда в экран попало само слово (иначе на ПК буквы выезжают ниже края), и ждёт декодирования
-     кадра своей темы не дольше 400 мс, чтобы не проявлялся пустой фон и картинка не выскакивала посреди входа. ---------- */
+     неба и города своей темы не дольше 500 мс, чтобы не проявлялся пустой фон и картинка не выскакивала посреди входа. ---------- */
   const foot = document.querySelector('.foot');
   if (foot && 'IntersectionObserver' in window && !reduce.matches) {
     const stage = foot.querySelector('.foot-stage');
@@ -566,10 +575,11 @@
     foot.setAttribute('data-fm', '');
     const RSTEP = [0, 80, 140];
     const playStage = () => {
-      const img = [...foot.querySelectorAll('.foot-scene img')].find((i) => getComputedStyle(i).display !== 'none');
-      if (img) img.loading = 'eager';
-      const ready = img && img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-      Promise.race([ready, new Promise((r) => setTimeout(r, 400))]).then(() => requestAnimationFrame(() => stage.classList.add('in')));
+      // оба слоя своей темы (небо и город): ждём, чтобы город не проявился раньше неба
+      const imgs = [...foot.querySelectorAll('.foot-scene img, .foot-cut img')].filter((i) => getComputedStyle(i).display !== 'none');
+      imgs.forEach((i) => { i.loading = 'eager'; });
+      const ready = Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
+      Promise.race([ready, new Promise((r) => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => stage.classList.add('in')));
     };
     const fio = new IntersectionObserver((entries) => {
       const batch = [];
