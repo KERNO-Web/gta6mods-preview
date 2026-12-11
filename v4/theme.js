@@ -260,42 +260,52 @@
     const s = m.src, P = m.port || {};
     const host = { github: 'GitHub', fluxer: 'Fluxer' }[s.kind] || 'сайте автора';
     const repo = `https://github.com/${s.repo}`;
-    const rel = `${repo}/releases/tag/${s.tag}`;
+    const rel = s.tag ? `${repo}/releases/tag/${s.tag}` : repo;
     const ext = ' target="_blank" rel="noopener"';
-    const ver = s.tag.replace(/^v/, '').replace(/-/g, ' ');
+    const ver = s.tag ? s.tag.replace(/^v/, '').replace(/-/g, ' ') : '';
 
     // паспорт
     const pass = document.querySelector('.pass');
     const rows = [
-      ['Автор', `<a href="https://github.com/${s.author}"${ext}>${s.author}</a>`],
-      ['Источник', `<a href="${repo}"${ext}>${host}</a>`],
-      ['Версия мода', `<span class="num">${m.v}</span>`],
+      // автор и источник одной строкой: «joeplenty на GitHub»
+      ['Автор', `<a href="https://github.com/${s.author}"${ext}>${s.author}</a> на&nbsp;<a href="${repo}"${ext}>${host}</a>`],
+      ['Версия мода', m.v ? `<span class="num">${m.v}</span>` : ''],
       ['Версия игры', P.build ? `<a href="#run"><span class="num">${P.build}</span>, ПК-порт</a>` : ''],
-      ['Обновлён', `<span class="num">${fullDate(s.at)}</span>`],
+      ['Обновлён', s.at ? `<span class="num">${fullDate(s.at)}</span>` : ''],
       ['Лицензия', s.licence ? s.licence[0].toUpperCase() + s.licence.slice(1) : ''],
       ['Звёзд на GitHub', s.kind === 'github' && s.stars != null ? `<span class="num">${fmt(s.stars)}</span>` : ''],
     ].filter((r) => r[1]);
     pass.querySelector('dl').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-    const avm = pass.querySelector('.av-m');
-    if (avm) avm.innerHTML = `Антивирус проверил файл релиза ${dayMon(s.at)}. <a href="#">Отчёт VirusTotal</a>&nbsp;· <a href="check.html">Проверить свой файл</a>`;
+    // файл хранит автор, сами мы его не проверяли: блока «угроз не нашли» нет, только ссылка на проверку своего файла
+    const av = pass.querySelector('.av');
+    if (av) av.remove();
     const pill = pass.querySelector('.pill');
     pill.innerHTML = `${ICO('dl')}Скачать с ${host}`;
     pill.href = rel; pill.target = '_blank'; pill.rel = 'noopener';
-    pass.querySelector('.pass-note').textContent = `Откроется релиз ${ver} на ${host}. Файл хранит автор, мы считаем только переходы`;
-    if (!s.claimed) pass.querySelector('.report').insertAdjacentHTML('beforebegin',
-      '<p class="claim">Автор ещё не подтвердил страницу. <a href="#">Вы автор? Заберите мод</a></p>');
+    const note = pass.querySelector('.pass-note');
+    note.textContent = `${ver ? `Откроется релиз ${ver}` : 'Откроется репозиторий'} на ${host}. Файл хранит автор, мы считаем только переходы`;
+    note.insertAdjacentHTML('afterend', '<p class="pass-chk"><a href="check.html">Проверить свой файл</a></p>');
+    // «заберите мод» и жалоба — одной тихой строкой через точку
+    const rep = pass.querySelector('.report');
+    if (!s.claimed) {
+      const line = document.createElement('p');
+      line.className = 'pass-low';
+      line.innerHTML = '<a href="#">Вы автор? Заберите мод</a>&nbsp;· ';
+      rep.replaceWith(line);
+      line.append(rep);
+    }
 
     // откуда описание — строкой под текстом
     const what = document.querySelector('.m-what');
     what.insertAdjacentHTML('beforeend', `<p class="m-src">Описание и установка по README автора на ${host}: <a href="${repo}"${ext}>${s.repo}</a></p>`);
 
     // на чём работает
-    if (P.build) {
+    if (P.build || (P.runs && P.runs.length)) {
       const verdict = (y, n) => (y === 0 ? ['no', 'Не работает'] : y / n >= 0.75 ? ['ok', 'Работает'] : ['mid', 'Через раз']);
       const runs = (P.runs || []).slice().sort((a, b) => b[2] - a[2]);
       let h = `<h2 class="display" id="run-t">На чём работает</h2>
         <div class="port">${ICO('alert')}<div><p class="port-h">Мод для неофициального ПК-порта</p>
-        <p class="port-m">GTA VI на ПК официально не вышла. Мод работает в фанатских сборках-раннерах на версии игры <span class="num">${P.build}</span>, возможны вылеты. Раннеров и файлов игры на сайте нет.</p></div></div>`;
+        <p class="port-m">GTA VI на ПК официально не вышла. Мод работает в фанатских сборках-раннерах${P.build ? ` на версии игры <span class="num">${P.build}</span>` : ''}, возможны вылеты. Раннеров и файлов игры на сайте нет.</p></div></div>`;
       if (P.needs && P.needs.length) h += `<dl class="req">${P.needs.map((d) => `<div><dt>Нужно</dt><dd><a href="mod.html?m=${d.slug}">${d.name}</a> ${d.t}</dd></div>`).join('')}</dl>`;
       if (runs.length) {
         h += `<table class="compat"><caption class="sr">Отметки игроков по раннерам</caption>
@@ -336,6 +346,15 @@
   /* ---------- страница мода (шапку уже заполнил инлайн-скрипт) ---------- */
   if (page === 'mod') {
     const qs = new URLSearchParams(location.search);
+    // неизвестный id: шапка уже сказала «Мод не найден» (инлайн-скрипт в mod.html), тело и до/после скрыты стилем
+    const nf = qs.get('m') && !MODS[qs.get('m')];
+    if (nf) {
+      document.querySelectorAll('.m-body, #ba').forEach((e) => e.remove());
+      const h = document.getElementById('sim-t');
+      if (h) h.textContent = 'Моды в каталоге';
+      const all = document.querySelector('[data-f-cat-link]');
+      if (all) { all.textContent = 'Весь каталог'; all.removeAttribute('data-f-cat-link'); all.href = 'index.html#catalog'; }
+    }
     const slug = MODS[qs.get('m')] ? qs.get('m') : 'leonida-clear-air';
     const m = MODS[slug];
     const set = (f, v) => document.querySelectorAll(`.m-body [data-f="${f}"]`).forEach((el) => (el.textContent = v));

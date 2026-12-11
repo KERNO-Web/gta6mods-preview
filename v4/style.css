@@ -323,6 +323,9 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 .foot-nav a:hover { text-decoration-color: currentColor; }
 .foot-low { margin-top: var(--s4); padding: var(--s4) 0 var(--s5); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s4); font-size: var(--t-s); color: var(--on-photo-2); }
 
+/* подвал на странице мода: кадр Калаги ниже, чтобы под тремя правилами был тёмный верх кадра, а не шлемы гонщиков (ПК и планшет) */
+@media (min-width: 901px) { body[data-page='mod'] .foot-stage { --scene-b: -2cqi; } }
+
 /* =========================== страница мода =========================== */
 .m-hero { position: relative; height: 72svh; min-height: 560px; overflow: clip; color: var(--on-photo); background: #0C0D1B; }
 .m-hero .hero-pic::after {
@@ -337,7 +340,11 @@ html[data-theme='night'] .m-hero .hero-pic.dim img { filter: brightness(.62) sat
 .m-copy .rubric a:hover { color: var(--on-photo); }
 .m-title { font-family: var(--f-display); font-weight: 500; font-size: var(--t-hero); letter-spacing: .02em; text-transform: uppercase; line-height: .9; text-wrap: balance; color: #FFF3DC; margin: var(--s4) 0 0; max-width: 18ch; }
 .m-lede { margin: var(--s4) 0 0; max-width: 52ch; font-size: var(--t-body); font-weight: 500; line-height: 1.45; color: var(--on-photo); text-wrap: pretty; }
-.m-act { display: flex; gap: var(--s3); align-items: center; }
+.m-act { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--s3); align-items: center; }
+/* под кнопкой: что нужно для мода и ссылка на таблицу раннеров (тест 5 секунд) */
+.m-need { grid-column: 1 / -1; margin: 0; font-size: var(--t-s); line-height: 1.4; color: var(--on-photo-2); }
+.m-need a { color: var(--on-photo); text-decoration: underline; text-decoration-color: rgba(255, 246, 236, .45); text-underline-offset: 3px; transition: text-decoration-color var(--d-ui) var(--ease); }
+.m-need a:hover { text-decoration-color: currentColor; }
 .btn-like { display: inline-flex; align-items: center; gap: var(--s2); height: 48px; padding: 0 var(--s5); border-radius: 999px; border: 1px solid rgba(255, 246, 236, .45); background: rgba(var(--scrim), .46); color: var(--on-photo); font-weight: 500; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
 .btn-like:hover { border-color: var(--on-photo); }
 .btn-like[aria-pressed='true'] { background: rgba(var(--scrim), .62); }
@@ -367,6 +374,9 @@ html[data-theme='night'] .m-hero .hero-pic.dim img { filter: brightness(.62) sat
 .report:hover { color: var(--text); }
 html[data-theme='night'] { --warn: #F2C94C; --warn-bg: rgba(242, 201, 76, .12); }
 html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
+/* только статус «Не работает» в таблице раннеров: приглушённый красный, AA на фоне страницы (ночь 7.6:1, день 5.2:1) */
+html[data-theme='night'] { --bad: #E58A82; }
+html[data-theme='day'] { --bad: #A63A32; }
 .av { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s3); margin-top: var(--s5); padding: var(--s4); border-radius: var(--r-ctl); background: var(--bg); }
 .av .ico { width: 24px; height: 24px; color: var(--text); }
 .av p { margin: 0; }
@@ -378,13 +388,13 @@ html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
 .pass .av + .pill { margin-top: var(--s4); }
 /* мод без скриншотов и шагов: под коротким текстом паспорт строкой на всю сетку, а не колонкой рядом с пустотой.
    Данные в колонках 1–3 по три в ряд, «Скачать» и подписи в последней колонке — на линии паспорта в обычном виде */
-.m-body:not(:has(.m-gal, .how)) .m-text { grid-column: 1 / -1; }
-.m-body:not(:has(.m-gal, .how)) .pass { grid-column: 1 / -1; position: static; margin-top: var(--s8); display: grid; grid-template-columns: subgrid; align-content: start; }
-.m-body:not(:has(.m-gal, .how)) .pass dl { grid-column: 1 / -2; grid-row: 1 / span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); align-content: start; }
-.m-body:not(:has(.m-gal, .how)) .pass .pill { grid-column: -2 / -1; }
-.m-body:not(:has(.m-gal, .how)) .pass :is(.av, .pass-note, .report) { grid-column: -2 / -1; }
-.m-body:not(:has(.m-gal, .how)) .pass .av { margin-top: 0; }
-.m-body:not(:has(.m-gal, .how)) .pass dl { grid-row: 1 / span 4; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .m-text { grid-column: 1 / -1; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass { grid-column: 1 / -1; position: static; margin-top: var(--s8); display: grid; grid-template-columns: subgrid; align-content: start; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass dl { grid-column: 1 / -2; grid-row: 1 / span 3; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); align-content: start; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass .pill { grid-column: -2 / -1; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass :is(.av, .pass-note, .report) { grid-column: -2 / -1; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass .av { margin-top: 0; }
+.m-body:not(:has(.m-gal, .how, .pass-chk)) .pass dl { grid-row: 1 / span 4; }
 
 /* ---------- мод из источника: откуда мод, на чём работает, цепочка установки ---------- */
 /* Мелкий текст страницы мода — один ряд: 14 px, вторичный цвет. Ссылки подчёркнуты линией цвета --line */
@@ -412,8 +422,8 @@ html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
 .compat tbody th { font-weight: 600; }
 .compat .c-n { padding-right: 0; text-align: right; white-space: nowrap; }
 .compat tbody td:not(.c-n) { color: var(--text); }
-.compat tr[data-v='mid'] td:not(.c-n) { color: var(--text-2); }
-.compat tr[data-v='no'] td:not(.c-n) { color: var(--warn); font-weight: 600; }
+.compat tr[data-v='mid'] td:not(.c-n) { color: var(--warn); }
+.compat tr[data-v='no'] td:not(.c-n) { color: var(--bad); font-weight: 600; }
 .compat tbody .c-n { color: var(--text-2); }
 /* шаги установки: заголовок шага, текст, таблица «файл → папка»; ниже «Как проверить» */
 .steps .st-h { margin: 0; max-width: none; font-size: var(--t-body); font-weight: 600; line-height: 1.5; color: var(--text); }
@@ -427,6 +437,19 @@ html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
 .verify { max-width: 68ch; margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid var(--line); }
 .verify h3 { margin: 0; font: 600 var(--t-body)/1.5 var(--f-text); }
 .m-text .verify p { margin: var(--s2) 0 0; max-width: none; font-size: var(--t-body); line-height: 1.55; color: var(--text-2); }
+/* мод из источника: проверка своего файла — тихая строка под пояснением; «заберите мод» и жалоба одной строкой */
+.pass-chk, .pass-low { margin: var(--s3) 0 0; font-size: var(--t-s); line-height: 1.5; color: var(--text-2); }
+.pass-low { margin-top: var(--s5); }
+.pass-low .report { margin: 0; display: inline; }
+:is(.pass-chk, .pass-low) a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color var(--d-ui) var(--ease); }
+.pass-chk a { color: var(--text); }
+:is(.pass-chk, .pass-low) a:hover { color: var(--text); text-decoration-color: currentColor; }
+/* скриншот у мода с таблицами — той же ширины, что таблица и текст: один правый край */
+.m-body:has(.run) .m-gal { max-width: 68ch; }
+/* без «До и после» между телом и «Похожими» — один шаг --s10, как между остальными секциями */
+main:not(:has(#ba)) .m-body { padding-bottom: 0; }
+/* мод не найден: только шапка и моды каталога */
+html[data-nf] :is(.m-body, #ba) { display: none; }
 .pass .claim { margin: var(--s5) 0 0; font-size: var(--t-s); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .pass .claim + .report { margin-top: var(--s2); }
 .pass .claim a { white-space: nowrap; }
@@ -742,9 +765,9 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .res dl, .res .av, .res .pill { grid-column: 1; }
   .res .pill { width: 100%; }
   .res dl div { grid-template-columns: 88px minmax(0, 1fr); }
-  .m-body:not(:has(.m-gal, .how)) .pass { display: block; margin-top: 0; }
-  .m-body:not(:has(.m-gal, .how)) .pass dl { grid-template-columns: minmax(0, 1fr); }
-  .m-body:not(:has(.m-gal, .how)) .pass .pill { margin-top: var(--s6); }
+  .m-body:not(:has(.m-gal, .how, .pass-chk)) .pass { display: block; margin-top: 0; }
+  .m-body:not(:has(.m-gal, .how, .pass-chk)) .pass dl { grid-template-columns: minmax(0, 1fr); }
+  .m-body:not(:has(.m-gal, .how, .pass-chk)) .pass .pill { margin-top: var(--s6); }
   .m-hero { height: 88svh; min-height: 600px; }
   .thumbs { gap: var(--s2); }
 }

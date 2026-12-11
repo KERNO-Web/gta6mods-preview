@@ -75,6 +75,22 @@ window.MODS = {
       { h: 'Или вручную', t: 'Переименуйте <code>dxgi.dll</code> в <code>MenyooDX12.dll</code> и положите в папку <code>mods\\</code> раннера вместе с папкой <code>menyooStuff\\</code>.' },
     ],
     verify: 'Запустите игру и нажмите F7, на геймпаде RB и крестовина вниз. Если уже стоит ReShade или OptiScaler со своим <code>dxgi.dll</code>, Menyoo подключится вместе с ними.' },
+
+  /* Инструменты, на которые ссылаются моды выше. Ignition есть в PortWatch (звёзды, лицензия, релиз, отметки);
+     ViceHook в PortWatch нет: только назначение из описания репозитория и ссылка, без цифр, версии и даты. */
+  'ignition': { t: 'Ignition: лаунчер для larp и Darner', c: 'Инструменты', img: 'city-night', a: 'zro-zro-zro-zro', v: '1.14.2',
+    lede: 'Неофициальный лаунчер для Windows, запускает раннеры larp и Darner.',
+    wh: 'Что делает',
+    w: 'Лаунчер для раннеров larp и Darner, которые запускают сборку GTA VI для Xbox Series на Windows. Во вкладке Mods включается VISE: Ignition ставит его сам и обновляет. Фанатский проект, с Rockstar Games не связан.',
+    src: { kind: 'github', repo: 'zro-zro-zro-zro/Ignition', tag: 'v1.14.2', at: '2026-12-10', stars: 56, licence: 'MIT', author: 'zro-zro-zro-zro', claimed: false },
+    port: { at: '2026-12-11', runs: [['LarpCity', 3, 3]] },
+    shots: [{ src: 'https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/docs/play.png', alt: 'Окно лаунчера Ignition' }] },
+
+  'vicehook': { t: 'ViceHook: скрипт-хук и загрузчик плагинов', c: 'Инструменты', img: 'vc-night-2', a: '0x000NULL',
+    lede: 'Загружает плагины .asi в сюжетном режиме, на нём построен Kerosene.',
+    wh: 'Что делает',
+    w: 'Скрипт-хук для сюжетного режима GTA VI без сети под раннером VIctory: загружает плагины в файлах .asi, в комплекте меню-трейнер ViceMenu, консоль и SDK для своих плагинов. На ViceHook построен Kerosene, нужная сборка уже лежит в его архиве.',
+    src: { kind: 'github', repo: '0x000NULL/vicehook', author: '0x000NULL', claimed: false } },
 };
 // неразрывный пробел после коротких слов и чисел: «с новыми», «6 моделей» не рвутся по строкам
 (function () {
