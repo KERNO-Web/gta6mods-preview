@@ -266,13 +266,13 @@ html[data-theme='day'] .ha-frame .is-night, html[data-theme='night'] .ha-frame .
 .rules { --cols: 4; padding: var(--s10) var(--edge); }
 .rules-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s6); align-items: start;
   padding-top: var(--s6); border-top: 1px solid var(--line); }
-.rules-in > h2 { grid-column: 1; grid-row: 1 / span 2; margin: 0; font-size: clamp(2.25rem, 3vw, 2.75rem); text-wrap: balance; }
+.rules-in > h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(2.25rem, 3vw, 2.75rem); text-wrap: balance; }
 .rule { min-width: 0; }
 .rule h3 { margin: 0; font: 600 var(--t-body)/1.4 var(--f-text); }
 .rule p { margin: var(--s2) 0 0; color: var(--text-2); font-size: var(--t-s); line-height: 1.55; text-wrap: pretty; }
 .rule .lnk { display: inline-block; margin-top: var(--s3); font-size: var(--t-s); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .rule .lnk:hover { text-decoration-color: currentColor; }
-.rules-act { grid-column: 2 / -1; }
+.rules-act { grid-column: 1; grid-row: 2; }
 
 /* ---------- подвал: тот же кадр, что в первом экране ---------- */
 /* полоса воды с того же кадра: жёсткий край сверху, без растворения в фон; кадрирована по воде, а не по причалу */
@@ -314,7 +314,7 @@ html[data-theme='night'] .m-hero .hero-pic.dim img { filter: brightness(.62) sat
 .steps { margin: var(--s6) 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--s5); max-width: 68ch; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: var(--s3); line-height: 1.5; }
 .steps li::before { content: counter(s); font: 500 1.75rem/1 var(--f-display); color: var(--text-2); }
-.steps code { font: 500 .9em ui-monospace, Menlo, monospace; background: var(--line); padding: 1px 3px; border-radius: 4px; }
+.steps code { font: 500 .9em "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; background: var(--line); padding: 1px 3px; border-radius: 4px; }
 .how { margin-top: var(--s10); }
 
 .pass { position: sticky; top: 96px; background: var(--bg-2); border-radius: 16px; padding: var(--s6); }
@@ -334,7 +334,7 @@ html[data-theme='day'] { --warn: #8A5A00; --warn-bg: rgba(196, 140, 0, .14); }
 .av p { margin: 0; }
 .av-h { font-weight: 600; line-height: 1.4; }
 .av-m { margin-top: var(--s1) !important; font-size: var(--t-s); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
-.av-m a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.av-m a { white-space: nowrap; color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .av[data-s='warn'] { background: var(--warn-bg); }
 .av[data-s='warn'] :is(.ico, .av-h) { color: var(--warn); }
 .pass .av + .pill { margin-top: var(--s4); }
@@ -409,13 +409,14 @@ html[data-theme='night'] .ba-band { --tone: var(--tone-n, #232744); }
 .drop-m { font-size: var(--t-s); color: var(--text-2); }
 .res { margin-top: var(--s6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s6); row-gap: var(--s4); align-items: start; }
 .res[hidden] { display: none; }
-.res dl { grid-column: 1 / 4; margin: 0; }
+.res dl { grid-column: 1 / -1; grid-row: 3; margin: var(--s4) 0 0; }
 .res dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: var(--t-s); }
 .res dt { color: var(--text-2); }
 .res dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-.res .hash { font: 500 var(--t-s)/1.5 ui-monospace, Menlo, monospace; }
-.res .av { grid-column: 4; margin-top: 0; }
-.res .pill { grid-column: 4; justify-content: center; }
+.res .hash { font: 500 var(--t-s)/1.5 "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; }
+.res .av { grid-column: 1 / -1; grid-row: 1; margin-top: 0; padding: 0; background: none; }
+.res .av-h { font-size: var(--t-lead); }
+.res .pill { grid-column: 1; grid-row: 2; justify-content: center; }
 
 /* ---------- занавес смены темы (View Transitions) ---------- */
 #dusk { display: none; }
@@ -639,6 +640,7 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .drop { padding: var(--s9) var(--s4); }
   .res { grid-template-columns: minmax(0, 1fr); }
   .res dl, .res .av, .res .pill { grid-column: 1; }
+  .res .pill { width: 100%; }
   .res dl div { grid-template-columns: 88px minmax(0, 1fr); }
   .m-body:not(:has(.m-gal)) .pass { display: block; margin-top: 0; }
   .m-body:not(:has(.m-gal)) .pass dl { grid-template-columns: minmax(0, 1fr); }
@@ -649,7 +651,6 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
 @media (min-width: 1680px) {
   .ha, .catalog, .rules, .m-body, .m-sec, .m-ba { --cols: 5; }
   .ha-tabs { grid-column: 2 / span 3; }
-  .rules-act { grid-column: 2 / span 3; }
   .m-sec .grid.sim > :nth-child(5) { display: grid; }
   /* текст, скриншоты и до/после — те же 3 колонки, что на 1440: на 4 колонках кадр 16:9 выше экрана */
   .m-text, .ba-in > * { grid-column: 1 / span 3; }
@@ -664,5 +665,5 @@ html.hp-go.vt-open .m-copy { animation: mo-rise 800ms var(--ease) 220ms both; }
   .ha-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ha-tabs li:last-child .ha-tab { padding-right: 0; }
   .rules-in > h2 { grid-column: 1 / -1; grid-row: auto; }
-  .rules-act { grid-column: 1 / -1; }
+  .rules-act { grid-column: 1 / -1; grid-row: auto; }
 }
